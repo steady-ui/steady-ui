@@ -1,0 +1,85 @@
+.cx-fchart {
+  --cx-chart-amber: light-dark(#b87728, #e0a75e);
+}
+.cx-fchart .cx-finance-header { padding-top: 12px; }
+.cx-fchart .cx-finance-identity h3 { margin: 0; }
+.cx-fchart .cx-finance-identity p { margin: 2px 0 0; overflow-wrap: anywhere; }
+.cx-fchart-body { margin: 12px 16px 10px; min-width: 0; }
+.cx-fchart .cx-fchart-inline > .cx-finance-header {padding:0; align-items:center;}
+.cx-fchart-inline > .cx-finance-header > button:last-child {margin-inline-start:auto;}
+.cx-fchart-inline > .cx-fchart-body {margin:6px 0 0;}
+.cx-fchart-key { display: inline-flex; align-items: baseline; gap: 4px; color: var(--cx-secondary); }
+.cx-fchart-key i { align-self: center; width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.cx-fchart-scale { display: inline-flex; align-items: center; gap: 4px; color: var(--cx-secondary); }
+.cx-fchart-scale i { width: 10px; height: 10px; border-radius: 2.5px; flex: none; }
+.cx-fchart-surface { position: relative; border-radius: var(--radius-sm); touch-action: pan-y; cursor: crosshair; }
+.cx-fchart-surface[data-selectable] { cursor: pointer; }
+.cx-fchart-surface:focus-visible { outline: 2px solid var(--cx-ring); outline-offset: 2px; }
+.cx-fchart-surface svg { display: block; overflow: hidden; }
+.cx-fchart-axis text, .cx-fchart-label { fill: var(--cx-secondary); font-family: inherit; font-size: 11px; }
+.cx-fchart-axis line { stroke: var(--cx-border); }
+.cx-fchart-axis line.cx-fchart-gridline { stroke: var(--cx-border); stroke-dasharray: 2 3; opacity: .65; }
+.cx-fchart-guide { stroke: var(--cx-secondary); opacity: .45; stroke-dasharray: 3 4; }
+.cx-fchart-axis line.cx-fchart-zero { stroke: var(--cx-secondary); opacity: .38; stroke-dasharray: 3 4; }
+.cx-fchart-zero, .cx-fchart-reference { vector-effect: non-scaling-stroke; }
+.cx-fchart-annotation { paint-order: stroke; stroke: var(--cx-card-surface); stroke-width: 3px; stroke-linejoin: round; }
+.cx-fchart-legend { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 3px 12px; font-size: var(--cx-small-size); }
+.cx-fchart-table { overflow: auto; }
+.cx-fchart-table table { width: 100%; border-collapse: collapse; font-size: var(--cx-small-size); white-space: nowrap; }
+.cx-fchart-table :is(td, th) { padding: 5px 7px; text-align: end; font-weight: var(--cx-weight-normal); }
+.cx-fchart-table th:first-child { text-align: start; }
+.cx-fchart-table thead { position: sticky; top: 0; color: var(--cx-secondary); background: var(--cx-elevated); }
+.cx-fchart-table tbody tr:nth-child(odd) { background: color-mix(in oklab, var(--cx-ink) 4%, transparent); }
+@container (max-width: 380px) {
+  .cx-fchart-body { margin-inline: 10px; }
+}
+
+.cx-fchart-cell { fill: var(--cx-ink); font-family: inherit; font-size: 11px; }
+.cx-earnings-marker { color: var(--cx-market-blue); }
+.cx-earnings-marker rect { fill: var(--cx-elevated); stroke: currentColor; }
+.cx-earnings-marker text { fill: currentColor; font: 600 10px var(--cx-font); }
+
+.cx-fchart-title, .cx-series-key, .cx-series-key > span { display: flex; align-items: center; }
+.cx-fchart-title { gap: 8px; }
+.cx-fchart-title > h3 { flex: none; max-width: 100%; }
+.cx-series-key {
+  min-width: 0; flex-wrap: wrap; justify-content: flex-end; gap: 2px 8px; margin-inline-start: auto;
+  color: var(--cx-secondary);
+  font-size: var(--cx-caption-size); line-height: 1.3;
+}
+.cx-series-key > span { max-width: 100%; gap: 3px; overflow-wrap: anywhere; }
+.cx-series-key i { flex: none; width: 10px; border-top: 2px solid currentColor; }
+.cx-series-key i[data-mark=dashed] { border-top-style: dashed; }
+.cx-series-key i[data-mark=bar] { width: 6px; height: 6px; border: 0; border-radius: 1px; background: currentColor; }
+@container (max-width: 420px) {
+  .cx-finance-header:has(.cx-fchart-title .cx-series-key):has(.cx-finance-identity p) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 6px;
+    row-gap: 2px;
+  }
+  .cx-finance-identity:has(.cx-series-key):has(p) { display: contents; }
+  .cx-finance-identity:has(.cx-series-key):has(p) > .cx-fchart-title { grid-area: 1 / 1 / 2 / -1; margin-inline-end: 27px; }
+  .cx-finance-identity:has(.cx-series-key) > p { grid-area: 2 / 1; margin: 0; }
+  .cx-finance-header:has(.cx-series-key):has(.cx-finance-identity p) > .cx-badge { grid-area: 2 / 2; justify-self: end; }
+  .cx-finance-header:has(.cx-series-key):has(.cx-finance-identity p) > button { grid-area: 1 / 2; justify-self: end; }
+}
+
+/* Small cards keep their legend on the title line when the series names fit. */
+.cx-fchart-inline { container-type: inline-size; }
+@container (max-width: 280px) {
+  .cx-finance-header:has(.cx-series-key) { column-gap: 2px; }
+  .cx-fchart-title:has(.cx-series-key) { gap: 2px; }
+  .cx-fchart-inline .cx-fchart-title:has(.cx-series-key) > h3 { letter-spacing: -.035em; }
+  .cx-finance-identity:has(.cx-series-key):has(p) > .cx-fchart-title {
+    margin-inline-end: 23px;
+    margin-inline-start: -5px;
+  }
+  .cx-series-key { column-gap: 3px; font-size: 11px; }
+  .cx-series-key > span { gap: 2px; }
+  .cx-series-key i { width: 5px; }
+  .cx-finance-header:has(> .cx-series-key) > .cx-segmented { gap: 2px; flex-shrink: 0; }
+}
+
+.cx-fchart-title[data-key-below] { flex-direction: column; align-items: flex-start; gap: 5px; }
+.cx-fchart-title[data-key-below] .cx-series-key { justify-content: flex-start; margin: 0; }

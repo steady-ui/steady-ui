@@ -1,0 +1,16 @@
+.cx-theme .cx-semantic-delta {
+  color: var(--cx-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cx-theme .cx-semantic-delta[data-mode='score'][data-direction='positive'] { color: var(--cx-success-text); }
+.cx-theme .cx-semantic-delta[data-mode='score'][data-direction='negative'][data-warn='true'] { color: var(--cx-warning); }
+/* Keep the finance palette when used in a plain Studio card outside a finance panel. */
+.cx-theme .cx-semantic-delta[data-convention='cn'][data-direction='positive'],
+.cx-theme .cx-semantic-delta[data-convention='us'][data-direction='negative'] {
+  color: var(--cx-market-red, light-dark(#c42737, #ff737b));
+}
+.cx-theme .cx-semantic-delta[data-convention='cn'][data-direction='negative'],
+.cx-theme .cx-semantic-delta[data-convention='us'][data-direction='positive'] {
+  color: var(--cx-market-teal, light-dark(#007763, #28c8a4));
+}

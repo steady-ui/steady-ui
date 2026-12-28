@@ -1,0 +1,73 @@
+.steady-foundation-grid .component-card {
+  position: relative;
+}
+.steady-foundation-grid .component-card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-gallery);
+}
+.steady-foundation-grid .component-card:has(> .component-card-link:focus-visible) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.steady-foundation-grid .component-card-link:focus-visible {
+  outline: none;
+}
+.steady-foundation-grid .component-card-link > span > span {
+  min-block-size: 2lh;
+}
+
+.steady-foundation-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  inline-size: 100%;
+  block-size: 100%;
+  padding: 1rem 1.25rem;
+}
+.steady-foundation-palette {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(.25rem, 2.2cqi, .55rem);
+  inline-size: min(90%, 14rem);
+  block-size: 9.75rem;
+}
+.steady-foundation-palette > div {
+  display: grid;
+  grid-auto-rows: 1fr;
+  overflow: clip;
+  border-radius: var(--radius-full);
+  box-shadow: 0 0 0 1px var(--cx-border-strong);
+}
+.steady-foundation-palette > div:nth-child(odd) { margin-block-end: 1rem; }
+.steady-foundation-palette > div:nth-child(even) { margin-block-start: 1rem; }
+
+.steady-foundation-type {
+  display: grid;
+  gap: .4rem;
+  inline-size: 100%;
+  padding-inline: clamp(0rem, 4cqi, .75rem);
+}
+.steady-foundation-type strong { font-size: var(--text-3xl); line-height: var(--text-3xl--line-height); }
+.steady-foundation-type span:first-of-type { font-size: var(--cx-chat-size); line-height: var(--cx-chat-leading); }
+.steady-foundation-type span:last-of-type { color: var(--cx-secondary); font-size: var(--cx-small-size); }
+.steady-foundation-type code { color: var(--cx-secondary); font: var(--cx-code-size)/1.5 var(--cx-mono); }
+
+.steady-foundation-geometry {
+  display: flex;
+  justify-content: center;
+  gap: clamp(.5rem, 8cqi, 1.5rem);
+  inline-size: 100%;
+}
+.steady-foundation-geometry > div { display: grid; justify-items: center; gap: .6rem; }
+.steady-foundation-geometry span {
+  display: grid;
+  place-items: center;
+  block-size: 2.75rem;
+  border: 1px solid var(--cx-border-strong);
+  background: var(--cx-elevated);
+}
+.steady-foundation-control { padding-inline: 1.35rem; border-radius: var(--cx-control-radius); }
+.steady-foundation-icon { inline-size: 2.75rem; border-radius: var(--cx-icon-radius); }
+.steady-foundation-geometry small { color: var(--cx-secondary); font-size: var(--cx-small-size); }

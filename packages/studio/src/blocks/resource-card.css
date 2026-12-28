@@ -1,0 +1,27 @@
+/* fLcv default + iB3f turn diff. Scale is a caller's explicit host input. */
+.cx-theme .cx-resource-card[data-resource-variant]:not([data-resource-variant=composer-attachment],[data-resource-variant=thread-attachment]) {
+  background-color: var(--cx-card-surface);
+}
+.cx-change-summary { --cx-resource-scale: 1; }
+.cx-resource-diff-icon { width: calc(40px * var(--cx-resource-scale)); height: calc(40px * var(--cx-resource-scale)); display: grid; flex: none; place-items: center; border-radius: calc(10px * var(--cx-resource-scale)); background: var(--cx-surface); }
+.cx-resource-diff-icon svg { width: calc(20px * var(--cx-resource-scale)); height: calc(20px * var(--cx-resource-scale)); }
+.cx-resource-stats { display: inline-flex; align-items: center; flex: none; gap: 5px; font-size: calc(var(--cx-chat-size) - 1px); font-variant-numeric: tabular-nums; }
+.cx-resource-stats i { font-style: normal; color: var(--cx-good); }
+.cx-resource-stats b { font-weight: 400; color: var(--cx-danger-solid); }
+.cx-change-summary > header { position: relative; border-bottom: 1px solid var(--cx-border); }
+.cx-resource-open { position: absolute; inset: 0; cursor: pointer; }
+.cx-change-summary .cx-resource-header { pointer-events: none; }
+.cx-resource-actions { pointer-events: auto; position: relative; display: flex; align-items: center; gap: calc(16px * var(--cx-resource-scale)); font-size: var(--cx-small-size); line-height: 18px; }
+.cx-resource-actions .cx-btn { font-size: var(--cx-small-size); min-height: calc(28px * var(--cx-resource-scale)); border-radius: calc(10px * var(--cx-resource-scale)); }
+.cx-resource-undo { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.cx-resource-undo:hover { background: var(--cx-hover); }
+.cx-change-summary ul { margin: 0; padding: 0; list-style: none; }
+.cx-change-summary li button { display: flex; align-items: center; gap: 12px; height: var(--cx-resource-row-height,calc(36px * var(--cx-resource-scale))); width: 100%; padding: calc(4px * var(--cx-resource-scale)) var(--resource-card-row-padding-x); text-align: start; font-size: var(--cx-chat-size); cursor: pointer; background: var(--cx-resource-files-background,color-mix(in oklab,var(--cx-surface) 70%,transparent)); }
+.cx-resource-path { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--cx-description); }
+.cx-resource-filename { color: var(--cx-ink); }
+.cx-change-summary li button:hover { background: color-mix(in oklab,var(--cx-hover) 60%,transparent); }
+.cx-resource-expand { display: flex; align-items: center; gap: 8px; min-height: var(--cx-resource-row-height,calc(36px * var(--cx-resource-scale))); padding: calc(4px * var(--cx-resource-scale)) var(--resource-card-row-padding-x); cursor: pointer; text-align: start; }
+.cx-resource-expand svg { width: 16px; height: 16px; }
+.cx-resource-expand[aria-expanded=true] svg { rotate: 180deg; }
+.cx-resource-expand:hover,.cx-change-summary > header:hover > .cx-resource-open { background: color-mix(in oklab,var(--cx-hover) 30%,transparent); }
+.cx-change-summary :is(.cx-resource-open,.cx-resource-expand,li button):focus-visible { outline-offset: -2px; }

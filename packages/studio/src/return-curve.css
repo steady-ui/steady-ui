@@ -1,0 +1,29 @@
+.cx-return-curve { min-inline-size: 0; }
+.cx-return-curve-theme {
+  --cx-return-curve-own: #2785ee;
+  --cx-return-curve-index: #f2a130;
+}
+.cx-return-curve > svg { display: block; inline-size: 100%; }
+.cx-return-curve-grid line, .cx-return-curve-cursor {
+  stroke: var(--cx-return-curve-grid, #8b949e);
+  stroke-width: 1;
+}
+.cx-return-curve-grid text, .cx-return-curve-date {
+  fill: var(--cx-return-curve-label, currentColor);
+  font-size: 12px;
+}
+.cx-return-curve-primary, .cx-return-curve-benchmark {
+  fill: none;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.cx-return-curve-primary { stroke: var(--cx-return-curve-own, #2785ee); }
+.cx-return-curve-primary-point { fill: var(--cx-return-curve-own, #2785ee); }
+.cx-return-curve-benchmark-point { fill: var(--cx-return-curve-index, #f2a130); }
+.cx-return-curve-benchmark { stroke: var(--cx-return-curve-index, #f2a130); stroke-dasharray: 5 3; }
+.cx-return-curve[data-filled] .cx-return-curve-benchmark { stroke-dasharray: none; }
+.cx-return-curve[data-filled] :is(.cx-return-curve-grid line, .cx-return-curve-cursor) { stroke-dasharray: 3 4; }
+.cx-return-curve[data-filled] .cx-return-curve-cursor { opacity: .6; }
+.cx-return-curve-fill-start, .cx-return-curve-fill-end { stop-color: var(--cx-return-curve-own, #2785ee); }
+.cx-return-curve-fill-start { stop-opacity: .14; }
+.cx-return-curve-fill-end { stop-opacity: 0; }

@@ -1,0 +1,15 @@
+{
+  "statusLabels": {
+    "running": "处理中",
+    "unread": "尚未阅读的更新",
+    "needs-input": "等待输入"
+  },
+  "source": {
+    "file": "webview/assets/async/1561.1b3fb9ee2c.js",
+    "fileSha256": "e4d8a70fb134ca073c4954bef4ab3c9fc2ce28ff0247210f7bddf7d58f7e4a83",
+    "start": 71,
+    "end": 2647492,
+    "offsetUnit": "utf16-code-units",
+    "sha256": "a58d720220736f5fb43721de3759c45aadd0dc5e6e365b0fc1193e0c7cfcf2df"
+  }
+}

@@ -1,0 +1,58 @@
+.cx-avatar {
+  --cx-avatar-tone: var(--cx-secondary);
+  box-sizing: border-box;
+  display: inline-grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  flex: none;
+  overflow: hidden;
+  border: 1px solid var(--cx-border);
+  border-radius: 50%;
+  background: var(--cx-hover);
+  color: var(--cx-avatar-tone);
+  font-weight: var(--cx-weight-semibold, 600);
+  line-height: 1;
+  vertical-align: middle;
+}
+.cx-avatar[data-radius=md] { border-radius: 8px; }
+.cx-avatar[data-radius=sm] { border-radius: 6px; }
+.cx-avatar:not([data-avatar-tone=neutral]) {
+  background: color-mix(in oklab, var(--cx-avatar-tone) 12%, var(--cx-card-surface));
+}
+.cx-avatar[data-avatar-tone=info] { --cx-avatar-tone: var(--cx-info); }
+.cx-avatar[data-avatar-tone=success] {
+  --cx-avatar-tone: var(--cx-good);
+  color: light-dark(color-mix(in srgb, var(--cx-good) 67%, var(--cx-ink)), var(--cx-good));
+}
+.cx-avatar[data-avatar-tone=warning] { --cx-avatar-tone: var(--cx-warning); }
+.cx-avatar[data-avatar-tone=danger] { --cx-avatar-tone: var(--cx-danger); }
+.cx-avatar img { grid-area: 1 / 1; width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+.cx-avatar-fallback { display: grid; place-items: center; }
+.cx-avatar-fallback:not(:has(> .cx-icon-glyph)) {
+  font-size: max(7.5px, .875em);
+  letter-spacing: -.02em;
+  padding-inline: .1em;
+  text-align: center;
+  white-space: nowrap;
+}
+.cx-avatar-fallback .cx-icon-glyph { max-width: 1.4em; max-height: 1.4em; }
+
+.cx-avatar-group { display: inline-flex; align-items: center; isolation: isolate; vertical-align: middle; }
+.cx-avatar-group > * + * { margin-inline-start: -7px; }
+.cx-avatar-group > :is(.cx-avatar, .cx-avatar-overflow) {
+  box-shadow: 0 0 0 2px var(--cx-card-surface, var(--cx-surface));
+}
+.cx-avatar-overflow {
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  min-width: 30px;
+  height: 28px;
+  padding-inline: 6px;
+  border: 1px solid var(--cx-border);
+  border-radius: 999px;
+  background: var(--cx-elevated);
+  color: var(--cx-ink);
+  font-size: var(--text-xs, 12px);
+  font-variant-numeric: tabular-nums;
+}

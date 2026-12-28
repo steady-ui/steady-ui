@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext", "moduleResolution": "Bundler", "jsx": "react-jsx", "strict": true,
+    "skipLibCheck": true, "resolveJsonModule": true, "types": ["vite/client"],
+    "typeRoots": ["../../workbench/node_modules/@types", "../../workbench/node_modules"],
+    "paths": {
+      "@pierre/diffs/react": ["../../workbench/node_modules/@pierre/diffs/dist/react/index.d.ts"],
+      "@pierre/trees/react": ["../../workbench/node_modules/@pierre/trees/dist/react/index.d.ts"],
+      "*": ["../../workbench/node_modules/@types/*", "../../workbench/node_modules/*"]
+    },
+    "declaration": true, "emitDeclarationOnly": true,
+    "rootDir": "./src", "outDir": "./dist"
+  },
+  "files": ["./src/index.ts", "./src/locales.ts", "./src/button-entry.ts", "./src/common-icons.tsx", "./src/core-entry.ts", "./src/charts-entry.ts", "./src/agent-entry.ts", "./src/editor-entry.ts",  "./src/icons.tsx", "./src/templates.tsx", "./src/return-curve.tsx"]
+}

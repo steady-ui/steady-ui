@@ -1,0 +1,6 @@
+[data-steady-switch-region], [data-steady-switch-pending] {
+  --steady-switch-space: 0px;
+  box-sizing: border-box;
+  min-block-size: var(--steady-switch-space);
+  align-content: start;
+}

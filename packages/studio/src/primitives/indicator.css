@@ -1,0 +1,50 @@
+.cx-indicator { position: relative; display: inline-flex; vertical-align: middle; max-width: 100%; }
+.cx-indicator-mark {
+  --cx-indicator-color: var(--cx-info);
+  --cx-indicator-inline-shift: 50%;
+  --cx-indicator-block-shift: -50%;
+  position: absolute;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: var(--cx-indicator-size);
+  min-height: var(--cx-indicator-size);
+  border-radius: 999px;
+  background: var(--cx-indicator-color);
+  color: var(--cx-solid-ink);
+  translate: var(--cx-indicator-inline-shift) var(--cx-indicator-block-shift);
+  font-size: 11px;
+  font-weight: var(--cx-weight-semibold, 600);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.cx-indicator-mark[data-label] {
+  padding-inline: 4px;
+  background: color-mix(in oklab, var(--cx-indicator-color) 14%, var(--cx-elevated));
+  color: var(--cx-ink);
+}
+.cx-indicator-mark[data-border] { box-shadow: 0 0 0 2px var(--cx-card-surface, var(--cx-surface)); }
+.cx-indicator-mark[data-indicator-tone=neutral] { --cx-indicator-color: var(--cx-secondary); }
+.cx-indicator-mark[data-indicator-tone=success] { --cx-indicator-color: var(--cx-good); }
+.cx-indicator-mark[data-indicator-tone=warning] { --cx-indicator-color: var(--cx-warning); }
+.cx-indicator-mark[data-indicator-tone=danger] { --cx-indicator-color: var(--cx-danger); }
+.cx-indicator-mark[data-position$=start] { inset-inline-start: 0; --cx-indicator-inline-shift: -50%; }
+.cx-indicator-mark[data-position$=end] { inset-inline-end: 0; }
+.cx-indicator-mark[data-position$=start]:dir(rtl) { --cx-indicator-inline-shift: 50%; }
+.cx-indicator-mark[data-position$=end]:dir(rtl) { --cx-indicator-inline-shift: -50%; }
+.cx-indicator-mark[data-position^=top] { inset-block-start: 0; }
+.cx-indicator-mark[data-position^=bottom] { inset-block-end: 0; --cx-indicator-block-shift: 50%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cx-indicator-mark[data-processing]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--cx-indicator-color);
+    border-radius: inherit;
+    animation: cx-indicator-pulse 1.8s ease-out infinite;
+  }
+  @keyframes cx-indicator-pulse { from { opacity: .55; } to { transform: scale(1.65); opacity: 0; } }
+}

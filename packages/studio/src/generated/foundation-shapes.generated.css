@@ -1,0 +1,5 @@
+/* Source radius and feature-gated corner shape, Sm6l / zLIa. */
+.cx-theme .cx-btn[data-size=action]{border-radius:var(--radius-button-action)}
+.cx-theme .cx-search{border-radius:var(--radius-md)}
+@supports (corner-shape:superellipse(1.5)){.cx-theme .cx-btn[data-size=action]{corner-shape:var(--codex-corner-shape)}}
+@supports (corner-shape:superellipse(1.5)){.cx-theme .cx-search{corner-shape:var(--codex-corner-shape)}}

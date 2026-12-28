@@ -1,0 +1,13 @@
+.cx-spoiler-viewport {
+  overflow: clip;
+  transition: max-height 220ms cubic-bezier(.2, .7, .2, 1);
+}
+.cx-spoiler-viewport[data-collapsed] {
+  mask-image: linear-gradient(to bottom, #000 max(0px, calc(100% - 20px)), transparent);
+}
+.cx-spoiler-content { display: flow-root; }
+.cx-spoiler .cx-spoiler-toggle { margin-top: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-spoiler-viewport { transition: none; }
+}

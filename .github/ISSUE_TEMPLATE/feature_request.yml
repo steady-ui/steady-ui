@@ -1,0 +1,26 @@
+name: Feature Request
+description: Propose a new component, enhancement, or workflow capability
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: package
+    attributes:
+      label: Target Suite
+      options:
+        - "@steady-ui/studio (Desktop tools, AI workbench, data dashboards)"
+        - "@steady-ui/notes (Swiss Crisp gallery, Markdown reader/editor, AI companion)"
+        - "New Suite / Tooling / Agent Skill"
+    validations:
+      required: true
+  - type: textarea
+    id: use_case
+    attributes:
+      label: Real-world Use Case
+      description: What product task or layout problem are you solving?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed API & Visual Behavior
+      description: Describe expected props, keyboard behavior, and light/dark appearance.

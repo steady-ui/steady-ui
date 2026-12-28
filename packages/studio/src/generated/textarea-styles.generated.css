@@ -1,0 +1,3 @@
+/* zLIa.TM progressive auto-resize CSS; utilities share source-utilities.generated.css. */
+.cx-theme .cx-textarea-auto-resize{--textarea-max-height:120px;height:var(--textarea-measured-height,auto)}
+@supports (field-sizing:content) and (height:calc-size(auto, size)){.cx-theme .cx-textarea-auto-resize[rows="1"]{field-sizing:content;height:calc-size(auto, min(size, var(--textarea-max-height)))}}

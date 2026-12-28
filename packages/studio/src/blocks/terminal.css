@@ -1,0 +1,4 @@
+/* ILoJ.XtermOutputPanel: caller supplies the bounded panel height. */
+.cx-terminal { position: relative; display: flex; flex-direction: column; width: 100%; min-height: 0; background-color: var(--color-codex-terminal-background); }
+.cx-terminal-padding { flex: 1; min-height: 0; overflow: hidden; padding-block: 12px; padding-inline-start: 12px; letter-spacing: 0; }
+.cx-terminal-mount { width: 100%; height: 100%; overflow: hidden; }

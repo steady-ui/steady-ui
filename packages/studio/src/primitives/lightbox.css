@@ -1,0 +1,65 @@
+.cx-lightbox {
+  box-sizing: border-box;
+  width: min(920px, calc(100vw - 24px));
+  height: min(660px, calc(100dvh - 24px));
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--cx-border);
+  border-radius: 12px;
+  color: var(--cx-ink);
+  background: var(--cx-elevated);
+  box-shadow: var(--cx-menu-shadow);
+  font-family: inherit;
+}
+.cx-lightbox[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.cx-lightbox:modal { overscroll-behavior: contain; }
+.cx-lightbox::backdrop { background: rgb(0 0 0 / .72); overflow: hidden; overscroll-behavior: contain; }
+.cx-lightbox-toolbar,
+.cx-lightbox-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+}
+.cx-lightbox-toolbar { border-bottom: 1px solid var(--cx-border); }
+.cx-lightbox-footer { min-height: 62px; border-top: 1px solid var(--cx-border); }
+.cx-lightbox-zoom { display: inline-flex; gap: 2px; align-items: center; }
+.cx-lightbox-icon, .cx-lightbox-reset {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--cx-secondary);
+  font: inherit;
+  cursor: pointer;
+}
+.cx-lightbox-icon { width: 30px; }
+.cx-lightbox-reset { min-width: 48px; padding-inline: 4px; font-size: var(--text-xs, 12px); font-variant-numeric: tabular-nums; }
+.cx-lightbox button:disabled { opacity: .45; cursor: default; }
+.cx-lightbox button:enabled:hover { background: var(--cx-hover); color: var(--cx-ink); }
+.cx-lightbox :focus-visible { outline: 2px solid var(--cx-ring); outline-offset: -1px; }
+.cx-lightbox-viewport {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--cx-workspace-surface);
+}
+.cx-lightbox-viewport img { display: block; max-width: none; max-height: none; object-fit: contain; }
+.cx-lightbox-caption { display: grid; justify-items: center; gap: 2px; min-width: 0; text-align: center; }
+.cx-lightbox-caption-text {
+  max-width: 100%;
+  max-height: 2.7em;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  font-size: var(--cx-small-size, 13px);
+  line-height: 1.35;
+}
+.cx-lightbox-counter { color: var(--cx-secondary); font-size: var(--text-xs, 12px); font-variant-numeric: tabular-nums; }

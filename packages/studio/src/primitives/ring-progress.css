@@ -1,0 +1,38 @@
+.cx-circular-progress {
+  --cx-circular-progress-track: var(--cx-hover);
+  position: relative;
+  max-width: 100%;
+  color: var(--cx-ink);
+}
+
+.cx-circular-progress > svg { display: block; width: 100%; height: auto; }
+
+.cx-circular-progress-label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  padding-inline: 24%;
+  text-align: center;
+  line-height: 1.2;
+  font-weight: var(--cx-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.cx-circular-progress-label > * { pointer-events: auto; }
+.cx-circular-progress[data-shape="semi-circle"] .cx-circular-progress-label[data-position="bottom"] {
+  align-content: end;
+}
+.cx-circular-progress[data-orientation="down"] .cx-circular-progress-label[data-position="bottom"] {
+  align-content: start;
+}
+.cx-circular-progress :is(circle, path)[tabindex]:focus-visible {
+  outline: none;
+  filter: drop-shadow(0 0 1px var(--cx-ink)) drop-shadow(0 0 1px var(--cx-ink));
+}
+
+@media (forced-colors: active) {
+  .cx-circular-progress { --cx-circular-progress-track: GrayText; }
+  .cx-circular-progress :is(circle, path)[tabindex]:focus-visible { stroke: Highlight; }
+}

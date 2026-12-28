@@ -1,0 +1,26 @@
+.jn-theme.jn-page-template { min-block-size: 100dvh; }
+.jn-theme .jn-gallery-empty { min-block-size: 180px; display: grid; place-items: center; border-block-start: 1px solid var(--jn-line); color: var(--jn-muted); }
+.jn-theme .jn-sort-select { padding: 3px 5px; border: 0; border-radius: var(--jn-control); background: transparent; color: var(--jn-secondary); font-size: 12px; }
+.jn-theme .jn-template-article-head { margin-block-end: 24px; }
+.jn-theme .jn-template-article-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 10px; margin-block-end: 14px; color: var(--jn-muted); font-size: 11px; }
+.jn-theme .jn-template-source { padding: 3px 8px; border-radius: 6px; background: var(--jn-blue-soft); color: var(--jn-blue); font-size: 11.5px; font-weight: 650; }
+.jn-theme .jn-template-article-head h1 { color: var(--jn-ink); font-size: clamp(24px, 3cqi, 32px); font-weight: 720; letter-spacing: -.03em; line-height: 1.28; }
+.jn-theme .jn-template-article-head p { margin-block-start: 12px; color: var(--jn-secondary); font-size: 16px; line-height: 1.65; }
+.jn-theme .jn-template-hero { margin-block-end: 27px; }
+.jn-theme .jn-template-hero img { inline-size: 100%; aspect-ratio: 3 / 1; object-fit: cover; object-position: 50% 26%; border: 1px solid var(--jn-line); border-radius: var(--jn-radius); }
+.jn-theme .jn-template-hero figcaption { text-align: center; color: var(--jn-muted); font-size: 12px; margin-block-start: 6px; }
+.jn-theme .jn-template-brief { margin-block-end: 29px; }
+.jn-theme .jn-template-clip { margin-block-start: 26px; }
+.jn-theme .jn-add-note { margin-block-end: 10px; }
+.jn-theme .jn-exchanges:not(:empty) { margin-block-end: 9px; }
+.jn-theme .jn-note-dialog { inset: 0; margin: auto; inline-size: min(440px, calc(100% - 28px)); padding: 18px; border: 1px solid var(--jn-line-strong); border-radius: 14px; color: var(--jn-ink); background: var(--jn-surface); }
+.jn-theme .jn-note-dialog:modal { overscroll-behavior: contain; }
+.jn-theme .jn-note-dialog::backdrop { background: rgba(8, 9, 11, .55); overflow: hidden; overscroll-behavior: contain; }
+.jn-theme .jn-note-dialog h2 { font-size: 17px; margin-block-end: 13px; }
+.jn-theme .jn-note-dialog blockquote { margin-block-end: 12px; padding: 8px 11px; border: 1px solid var(--jn-line); border-radius: 8px; background: var(--jn-bg); color: var(--jn-secondary); font-size: 13px; }
+.jn-theme .jn-note-dialog label { display: grid; gap: 6px; font-size: 13px; }
+.jn-theme .jn-note-dialog textarea { inline-size: 100%; padding: 8px; resize: vertical; border: 1px solid var(--jn-line-strong); border-radius: 8px; background: var(--jn-bg); }
+.jn-theme .jn-note-dialog-actions { display: flex; justify-content: flex-end; gap: 7px; margin-block-start: 13px; }
+.jn-theme .jn-prose::highlight(jn-reading-blue) { background-color: var(--jn-mark-blue); }
+.jn-theme .jn-prose::highlight(jn-reading-green) { background-color: var(--jn-mark-green); }
+.jn-theme .jn-prose::highlight(jn-reading-amber) { background-color: var(--jn-mark-amber); }

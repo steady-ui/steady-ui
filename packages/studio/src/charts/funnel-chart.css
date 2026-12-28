@@ -1,0 +1,26 @@
+.cx-funnel-chart {
+  width: 100%; border-collapse: collapse; table-layout: fixed; color: var(--cx-ink, currentColor);
+  font-size: var(--cx-small-size, 13px); font-variant-numeric: tabular-nums;
+}
+.cx-funnel-chart caption { text-align: start; padding-bottom: 10px; font-size: var(--cx-body-size, 14px); font-weight: var(--cx-weight-semibold, 600); }
+.cx-funnel-chart :is(th, td) { font-weight: normal; text-align: end; overflow-wrap: anywhere; }
+.cx-funnel-chart thead th { padding-bottom: 6px; color: var(--cx-secondary); border-bottom: 1px solid var(--cx-border); }
+.cx-funnel-chart th:first-child { width: 55%; text-align: start; }
+.cx-funnel-chart th:last-child { width: 27%; }
+.cx-funnel-chart tbody :is(th, td) { padding: 1px 0; }
+.cx-funnel-chart tbody tr:first-child > * { padding-top: 7px; }
+.cx-funnel-stage { display: grid; grid-template-columns: 46% minmax(0, 1fr); align-items: center; gap: 5px; }
+.cx-funnel-stage svg { width: 100%; height: 32px; color: var(--cx-accent, #457cc6); }
+.cx-funnel-chart tfoot td { text-align: center; padding: 14px 0; color: var(--cx-secondary); }
+.cx-funnel-chart tr[data-active], .cx-funnel-strip button[data-active] { background: var(--cx-hover); }
+.cx-funnel-chart tbody tr, .cx-funnel-action { cursor: pointer; }
+.cx-funnel-action { padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: start; min-width: 0; overflow-wrap: anywhere; }
+.cx-funnel-action[aria-pressed=true] { font-weight: var(--cx-weight-semibold); }
+.cx-funnel-action:focus-visible { outline: 1px solid var(--cx-ring); outline-offset: -1px; }
+.cx-funnel-horizontal { min-width: 0; }
+.cx-funnel-strip { display: flex; gap: 2px; color: color-mix(in oklab, var(--cx-accent) 66%, var(--cx-secondary)); }
+.cx-funnel-horizontal .cx-funnel-stage { display: block; }
+.cx-funnel-chart:has(th:nth-child(4)) th:first-child { width: 40%; }
+.cx-funnel-chart:has(th:nth-child(4)) th:last-child { width: 21%; }
+.cx-funnel-strip button { flex: 1; }
+.cx-funnel-strip svg { display: block; width: 100%; height: 76px; }

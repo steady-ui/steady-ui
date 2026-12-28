@@ -1,0 +1,30 @@
+.cx-date-range { display: grid; gap: 6px; max-width: 100%; color: var(--cx-ink); font-size: var(--cx-small-size, 13px); }
+.cx-date-label { color: var(--cx-ink); font-weight: var(--cx-weight-medium, 500); }
+.cx-date-fields { display: flex; align-items: center; width: fit-content; max-width: 100%; min-height: 36px; gap: 2px; padding: 3px 6px; border: 1px solid var(--cx-border); border-radius: 8px; background: var(--color-background-neutral-soft-alpha); transition: border-color 120ms ease, box-shadow 120ms ease; }
+.cx-date-fields:hover { border-color: var(--cx-border-strong, var(--cx-border)); }
+.cx-date-fields:has(input:focus-visible) { border-color: var(--cx-ring); box-shadow: 0 0 0 2px color-mix(in oklab, var(--cx-ring) 18%, transparent); }
+.cx-date-part { display: flex; align-items: center; min-width: 0; }
+.cx-date-separator { color: var(--cx-secondary); }
+.cx-date-range .cx-date-fields .cx-date-part input { width: 11.5ch; min-width: 0; padding: 4px 2px; border: 0; background: transparent; color: inherit; outline: none; text-align: center; font: inherit; font-variant-numeric: tabular-nums; }
+.cx-date-clear[data-empty] { visibility: hidden; }
+.cx-date-fields input::placeholder { color: var(--cx-secondary); }
+.cx-date-fields button, .cx-range-popover header button { display: inline-grid; place-items: center; flex: none; width: 24px; height: 26px; padding: 0; border: 0; border-radius: 5px; background: transparent; color: var(--cx-secondary); cursor: pointer; }
+.cx-date-fields button:hover:enabled, .cx-range-popover header button:hover:enabled { background: var(--cx-hover); color: var(--cx-ink); }
+.cx-date-range .cx-date-fields button:focus-visible, .cx-range-popover :focus-visible { outline: 1px solid var(--cx-ring); outline-offset: -1px; }
+.cx-date-range small[role=alert] { color: var(--cx-danger); }
+.cx-range-popover { z-index: 215; padding: 10px; max-height: var(--available-height); overflow: auto; border: 1px solid var(--cx-border); border-radius: 12px; color: var(--cx-ink); background: var(--app-color-background-elevated-primary-opaque); box-shadow: var(--cx-menu-shadow); font-size: var(--cx-small-size, 13px); }
+.cx-range-popover header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.cx-range-popover header h2 { margin: 0; font-size: inherit; font-weight: 500; }
+.cx-range-popover table { border-collapse: collapse; table-layout: fixed; }
+.cx-range-popover :is(th,td) { padding: 0; text-align: center; }
+.cx-range-popover th { font-weight: 400; color: var(--cx-secondary); }
+.cx-range-popover .react-aria-CalendarCell { display: grid; place-items: center; width: 31px; height: 30px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.cx-range-popover [data-selected] { background: var(--cx-hover); }
+.cx-range-popover :is([data-selection-start],[data-selection-end]) { border-radius: 6px; background: var(--cx-ink); color: var(--cx-elevated); }
+.cx-range-popover [data-hovered] { box-shadow: inset 0 0 0 1px var(--cx-border); }
+.cx-range-popover [data-disabled] { opacity: .4; cursor: default; }
+.cx-range-popover [data-outside-month] { visibility: hidden; }
+@media (forced-colors: active) {
+  .cx-date-fields:has(input:focus-visible) { border-color: Highlight; }
+  .cx-range-popover [data-selected] { outline: 1px solid Highlight; }
+}

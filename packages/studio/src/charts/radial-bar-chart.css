@@ -1,0 +1,55 @@
+.cx-radial {
+  --cx-radial-blue: light-dark(#3b6fd8, #6b9ef8);
+  --cx-radial-teal: light-dark(#248a82, #4ec4b5);
+  --cx-radial-purple: light-dark(#7d58c8, #a98ef2);
+  --cx-radial-amber: light-dark(#b87728, #e0a75e);
+  container-type: inline-size;
+  min-width: 0;
+  margin: 0;
+  color: var(--cx-ink, currentColor);
+}
+.cx-radial figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding-block-end: 12px; }
+.cx-radial figcaption strong { font-size: var(--cx-body-size, 14px); font-weight: var(--cx-weight-semibold, 600); overflow-wrap: anywhere; }
+.cx-radial-scale, .cx-radial-empty { color: var(--cx-secondary, currentColor); font-size: var(--cx-small-size, 13px); }
+.cx-radial-scale { overflow-wrap: anywhere; }
+.cx-radial-body { display: grid; gap: 12px; align-items: center; }
+.cx-radial svg { display: block; max-width: 100%; height: auto; margin-inline: auto; }
+.cx-radial-track { stroke: var(--cx-border, #8885); }
+.cx-radial-empty { margin: 0; padding-block: 28px; text-align: center; }
+.cx-radial table { width: 100%; border-collapse: collapse; font-size: var(--cx-small-size, 13px); font-variant-numeric: tabular-nums; }
+.cx-radial :is(th, td) { padding: 4px 3px; text-align: end; font-weight: normal; overflow-wrap: anywhere; }
+.cx-radial th:first-child { text-align: start; }
+.cx-radial thead { color: var(--cx-secondary, currentColor); border-bottom: 1px solid var(--cx-border, #8885); }
+.cx-radial-entry { display: flex; align-items: baseline; gap: 6px; }
+.cx-radial-entry i { flex: 0 0 7px; height: 7px; border-radius: 1px; }
+.cx-radial-plot { position: relative; min-width: 0; }
+.cx-radial-center { position: absolute; inset-inline: 0; top: 50%; transform: translateY(-50%); text-align: center; pointer-events: none; font-size: var(--cx-caption-size); }
+.cx-radial-center[data-semi] { top: 80%; }
+.cx-radial tr[data-active] { background: var(--cx-hover); }
+.cx-radial svg g[data-active] > * { filter: drop-shadow(0 0 1px var(--cx-ink)); }
+.cx-radial :is(tr, svg g):focus-visible { outline: 1px solid var(--cx-ring); outline-offset: -1px; }
+@container (min-width: 408px) {
+  .cx-radial:not([data-segmented]) .cx-radial-body:has(> table):has(> :is(svg, .cx-radial-plot)) { grid-template-columns: minmax(0, 1fr) minmax(0, .96fr); gap: 15px; }
+}
+.cx-radial[data-segmented] .cx-radial-plot { width: min(100%, 240px); margin-inline: auto; }
+.cx-radial[data-segmented] .cx-radial-track { stroke: color-mix(in srgb, var(--cx-ink) 10%, transparent); }
+.cx-radial[data-segmented] svg g[data-active] > * { filter: none; }
+.cx-radial[data-segmented] svg:has([data-active]) [role=button]:not([data-active]) { opacity: .52; }
+.cx-radial[data-segmented] :is([role=button], tr:has(button:enabled)) { cursor: pointer; }
+.cx-radial[data-segmented] :is(th, td) { padding: 7px 5px; }
+.cx-radial button.cx-radial-entry {
+  appearance: none; border: 0; background: transparent; color: inherit; cursor: inherit;
+  padding: 0; text-align: start; font: inherit; align-items: center;
+}
+.cx-radial button.cx-radial-entry:focus-visible { outline: 2px solid var(--cx-ring); outline-offset: 2px; }
+.cx-radial button.cx-radial-entry[aria-pressed=true] { font-weight: var(--cx-weight-semibold); }
+.cx-goal-reading {
+  position: absolute; inset-inline: 18%; bottom: 5%; text-align: center; pointer-events: none;
+  font-size: var(--cx-small-size); color: var(--cx-secondary); font-variant-numeric: tabular-nums;
+}
+.cx-goal-reading :is(span, strong) { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.cx-goal-reading strong { font-size: clamp(16px, 7cqi, 24px); line-height: 1.3; font-weight: var(--cx-weight-semibold); color: var(--cx-ink); }
+.cx-goal-reading small { font-size: .64em; font-weight: var(--cx-weight-medium); color: var(--cx-secondary); }
+@container (min-width: 520px) {
+  .cx-radial[data-segmented] .cx-radial-body { grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: 20px; }
+}

@@ -1,0 +1,23 @@
+.cx-combo { display: grid; gap: 6px; width: 100%; min-width: 0; font-size: var(--cx-small-size, 13px); }
+.cx-combo[data-hide-label] { gap: 0; }
+.cx-combo-label { color: var(--cx-ink); font-weight: var(--cx-weight-medium, 500); }
+.cx-combo-field { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 4px 6px; min-height: 36px; border: 1px solid var(--cx-border); border-radius: 8px; background: var(--color-background-neutral-soft-alpha); transition: border-color 120ms ease, box-shadow 120ms ease; }
+.cx-combo-field:hover { border-color: var(--cx-border-strong, var(--cx-border)); }
+.cx-combo-field:has(> .cx-combo-input:focus-visible) { border-color: var(--cx-ring); box-shadow: 0 0 0 2px color-mix(in oklab, var(--cx-ring) 18%, transparent); }
+.cx-combo[data-disabled] { opacity: .5; }
+.cx-combo-input { flex: 1 1 8ch; width: 8ch; min-width: 0; padding: 2px 4px; border: 0; background: transparent; outline: none; color: inherit; font: inherit; }
+.cx-combo-input::placeholder { color: var(--cx-tertiary, var(--cx-secondary)); }
+.cx-combo-field button { display: inline-grid; place-items: center; flex: none; min-width: 24px; min-height: 24px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--cx-secondary); cursor: pointer; transition: background-color 120ms ease, color 120ms ease; }
+.cx-combo-field button:hover:enabled { background: var(--cx-hover); color: var(--cx-ink); }
+.cx-combo-field button:focus-visible { outline: 1px solid var(--cx-ring); }
+.cx-combo-chip { display: inline-flex; align-items: center; gap: 2px; padding-inline-start: 8px; border: 1px solid var(--cx-border); border-radius: 6px; background: var(--cx-hover); overflow-wrap: anywhere; max-width: 100%; }
+.cx-combo-popover { z-index: 215; box-sizing: border-box; width: var(--trigger-width); max-width: calc(100vw - 16px); padding: 4px; border: 1px solid var(--cx-border); border-radius: 12px; color: var(--cx-ink); background: var(--cx-overlay-surface); box-shadow: var(--cx-menu-shadow); backdrop-filter: blur(10px); }
+.cx-combo-list { max-height: min(240px, var(--available-height, 45vh)); overflow-y: auto; outline: none; font-size: var(--cx-small-size, 13px); }
+.cx-combo-option { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 9px; border-radius: 7px; cursor: pointer; overflow-wrap: anywhere; }
+.cx-combo-option[data-focused], .cx-combo-option[data-hovered] { background: var(--cx-hover); }
+.cx-combo-option[data-disabled] { opacity: .45; cursor: default; }
+.cx-combo-list [role=status] { display: block; padding: 8px; color: var(--cx-secondary); }
+@media (forced-colors: active) {
+  .cx-combo-field:has(> .cx-combo-input:focus-visible) { border-color: Highlight; }
+  .cx-combo-field button:focus-visible { outline-color: Highlight; }
+}

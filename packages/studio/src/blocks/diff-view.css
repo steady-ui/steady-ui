@@ -1,0 +1,22 @@
+.cx-diff-view { display: block; min-width: 0; width: 100%; --diffs-font-size: var(--cx-code-size); --diffs-font-family: var(--cx-mono); --diffs-line-height: calc(var(--diffs-font-size) * 1.8); --spacing: 4px; --cursor-interaction: pointer; }
+.cx-review { display: flex; flex-direction: column; }
+.cx-review > header,.cx-review-file { flex: none; }
+.cx-review-scroll { min-width: 0; min-height: 80px; max-height: 600px; overflow: auto; flex: 1; }
+.cx-review[data-variant=workspace] .cx-review-scroll { max-height: none; }
+.cx-review-tools { display: flex; align-items: center; gap: 8px; }
+.cx-diff-view { --diffs-gap-block: 0; --diffs-min-number-column-width: 4ch; --diffs-deletion-color-override: var(--cx-danger-solid); --diffs-addition-color-override: var(--cx-good); }
+.cx-review-file { position: relative; }
+.cx-review-file .cx-option-select { min-width: 0; flex: 1 1 0; grid-template-columns: minmax(0, 1fr); }
+.cx-review-file .cx-option-trigger { min-width: 0; max-width: 100%; }
+.cx-review-file .cx-option-trigger > .cx-option-trigger-copy { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: rtl; text-align: left; }
+.cx-review-file .cx-option-trigger-copy::before { content: '\200e'; }
+.cx-review-file > .cx-icon { flex: none; }
+.cx-review-stats { display: flex; flex: none; align-items: center; gap: 6px; font-size: var(--cx-small-size); font-variant-numeric: tabular-nums; }
+.cx-review-stats i { color: var(--cx-good); font-style: normal; }
+.cx-review-stats b { color: var(--cx-danger-solid); font-weight: inherit; }
+.cx-diff-add-comment { display: grid; width: 20px; height: 20px; padding: 0; place-items: center; color: white; background: var(--cx-accent); border: 0; border-radius: 4px; cursor: pointer; }
+.cx-diff-add-comment svg { width: 14px; height: 14px; }
+.cx-diff-file-state { padding: 24px 16px; color: var(--cx-secondary); font-size: var(--cx-small-size); }
+.cx-review[data-variant=workspace] { height: 100%; border: 0; border-radius: 0; }
+.cx-review[data-variant=workspace] .cx-pane-header { min-height: 40px; padding-inline: 12px; }
+.cx-review .cx-review-comment { margin: 0; padding: 12px; background: var(--cx-editor); font-size: var(--cx-small-size); }

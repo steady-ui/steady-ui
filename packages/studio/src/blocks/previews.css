@@ -1,0 +1,7 @@
+/* Public host adapters. Component declarations come from the release exporter. */
+.cx-browser-preview[data-collapsed] { --browser-preview-fit: cover; width: 54px; border-radius: var(--cx-control-radius); }
+.cx-agent-builder { min-width: 0; container: agent-builder / inline-size; }
+.cx-demo[data-demo=agent-preview] { width: 100%; }
+.cx-demo[data-demo=browser-preview] { max-width: 360px; }
+.cx-preview-demo-body { min-width: 0; display: grid; gap: 12px; }
+.cx-preview-demo-body h3 { font-size: 18px; font-weight: 510; }

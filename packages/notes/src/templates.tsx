@@ -1,0 +1,6 @@
+export { GalleryTemplate, GalleryTemplate as NotesGalleryTemplate } from './templates/gallery-template.js'
+export type { GalleryTemplateProps, NotesCollectionItem, NotesMediaKind } from './templates/gallery-template.js'
+export { ReaderTemplate, ReaderTemplate as NotesReaderTemplate } from './templates/reader-template.js'
+export type { ReaderTemplateProps, NotesReaderDocument, NotesMediaImage, NotesRelatedItem, NotesAnnotation } from './templates/reader-template.js'
+export { WritingTemplate, NotesWritingTemplate } from './editor/writing-template.js'
+export type { NotesWritingDraft, WritingReference, WritingSuggestion, WritingTemplateProps } from './editor/writing-template.js'

@@ -1,0 +1,271 @@
+.cx-theme .cx-event-calendar {
+  container-type: inline-size;
+  display: grid;
+  inline-size: 100%;
+  min-inline-size: 0;
+  border: 1px solid var(--cx-border);
+  border-radius: 12px;
+  background: var(--cx-card-surface);
+  overflow: hidden;
+}
+
+.cx-theme .cx-event-cal-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-block-end: 1px solid var(--cx-border);
+}
+
+.cx-theme .cx-event-cal-title {
+  font-size: var(--cx-body-size, 14px);
+  font-weight: var(--cx-weight-semibold, 600);
+  color: var(--cx-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.cx-theme .cx-event-cal-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cx-theme .cx-event-cal-table {
+  inline-size: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.cx-theme .cx-event-cal-table thead th {
+  padding: 7px 6px;
+  border-block-end: 1px solid var(--cx-border);
+  border-inline-end: 1px solid var(--cx-divider-border);
+  text-align: start;
+  font-size: var(--cx-caption-size, 12px);
+  font-weight: var(--cx-weight-medium, 500);
+  color: var(--cx-tertiary);
+}
+
+.cx-theme .cx-event-cal-table thead th:last-child,
+.cx-theme .cx-event-cal-cell:last-child {
+  border-inline-end: 0;
+}
+
+.cx-theme .cx-event-cal-cell {
+  vertical-align: top;
+  block-size: 92px;
+  padding: 6px;
+  border-block-end: 1px solid var(--cx-divider-border);
+  border-inline-end: 1px solid var(--cx-divider-border);
+  background: var(--cx-card-surface);
+}
+
+.cx-theme .cx-event-cal-table tbody tr:last-child .cx-event-cal-cell {
+  border-block-end: 0;
+}
+
+.cx-theme .cx-event-cal-cell[data-outside] {
+  background: light-dark(rgb(0 0 0 / .018), rgb(255 255 255 / .018));
+  color: var(--cx-tertiary);
+}
+
+.cx-theme .cx-event-cal-day-head {
+  display: flex;
+  justify-content: flex-start;
+  margin-block-end: 4px;
+}
+
+.cx-theme .cx-event-cal-day-num,
+.cx-theme .cx-event-cal-day-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 22px;
+  block-size: 22px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: var(--cx-caption-size, 12px);
+  font-variant-numeric: tabular-nums;
+  color: inherit;
+}
+
+.cx-theme .cx-event-cal-day-btn {
+  cursor: pointer;
+}
+
+.cx-theme .cx-event-cal-day-btn:hover {
+  background: var(--cx-hover);
+}
+
+.cx-theme .cx-event-cal-day-num[aria-current='date'],
+.cx-theme .cx-event-cal-day-btn[aria-current='date'] {
+  background: var(--cx-ink);
+  color: var(--cx-solid-ink, var(--cx-surface));
+  font-weight: var(--cx-weight-semibold, 600);
+}
+
+.cx-theme .cx-event-cal-day-events {
+  display: grid;
+  gap: 3px;
+}
+
+.cx-theme .cx-event-cal-day-compact {
+  display: none;
+}
+
+.cx-theme .cx-event-cal-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 11px;
+  line-height: 1.35;
+  text-align: start;
+  cursor: pointer;
+  background: light-dark(rgb(0 0 0 / .055), rgb(255 255 255 / .08));
+  color: var(--cx-ink);
+}
+
+.cx-theme .cx-event-cal-pill:focus-visible,
+.cx-theme .cx-event-cal-more:focus-visible,
+.cx-theme .cx-event-cal-count-pill:focus-visible,
+.cx-theme .cx-event-cal-day-btn:focus-visible,
+.cx-theme .cx-event-cal-back-btn:focus-visible {
+  outline: 2px solid var(--cx-ring);
+  outline-offset: 1px;
+}
+
+.cx-theme .cx-event-cal-pill[data-tone='info'] {
+  background: light-dark(rgb(58 131 247 / .12), rgb(96 165 250 / .18));
+  color: light-dark(#1d4ed8, #93c5fd);
+}
+
+.cx-theme .cx-event-cal-pill[data-tone='success'] {
+  background: light-dark(rgb(21 128 61 / .12), rgb(74 222 128 / .18));
+  color: light-dark(#15803d, #86efac);
+}
+
+.cx-theme .cx-event-cal-pill[data-tone='warning'] {
+  background: light-dark(rgb(180 83 9 / .12), rgb(234 179 8 / .18));
+  color: light-dark(#b45309, #fde047);
+}
+
+.cx-theme .cx-event-cal-pill[data-tone='danger'] {
+  background: light-dark(rgb(185 28 28 / .12), rgb(248 113 113 / .18));
+  color: light-dark(#b91c1c, #fca5a5);
+}
+
+.cx-theme .cx-event-cal-pill-title {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cx-theme .cx-event-cal-pill-time {
+  flex: none;
+  font-size: 10px;
+  opacity: 0.8;
+  font-variant-numeric: tabular-nums;
+}
+
+.cx-theme .cx-event-cal-more {
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-size: 11px;
+  color: var(--cx-secondary);
+  text-align: start;
+  cursor: pointer;
+}
+
+.cx-theme .cx-event-cal-more:hover {
+  background: var(--cx-hover);
+  color: var(--cx-ink);
+}
+
+.cx-theme .cx-event-cal-count-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: light-dark(rgb(58 131 247 / .12), rgb(96 165 250 / .18));
+  color: light-dark(#1d4ed8, #93c5fd);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.cx-theme .cx-event-cal-details {
+  display: grid;
+  gap: 6px;
+  font-size: var(--cx-caption-size, 12px);
+  color: var(--cx-secondary);
+}
+
+.cx-theme .cx-event-cal-details p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cx-theme .cx-event-cal-desc {
+  padding-block-start: 4px;
+  border-block-start: 1px solid var(--cx-divider-border);
+  color: var(--cx-ink);
+  line-height: 1.45;
+}
+
+.cx-theme .cx-event-cal-agenda {
+  display: grid;
+  gap: 6px;
+  min-inline-size: 200px;
+}
+
+.cx-theme .cx-event-cal-agenda-detail {
+  display: grid;
+  gap: 8px;
+  min-inline-size: 200px;
+}
+
+.cx-theme .cx-event-cal-agenda-title {
+  color: var(--cx-ink);
+  font-size: var(--cx-small-size, 13px);
+}
+
+.cx-theme .cx-event-cal-agenda-footer {
+  padding-block-start: 4px;
+}
+
+.cx-theme .cx-event-cal-back-btn {
+  padding: 4px 8px;
+  border: 1px solid var(--cx-border);
+  border-radius: 6px;
+  font-size: var(--cx-caption-size, 12px);
+  color: var(--cx-secondary);
+  cursor: pointer;
+}
+
+.cx-theme .cx-event-cal-back-btn:hover {
+  background: var(--cx-hover);
+  color: var(--cx-ink);
+}
+
+@container (max-width: 34rem) {
+  .cx-theme .cx-event-cal-cell {
+    block-size: 62px;
+    padding: 4px;
+  }
+  .cx-theme .cx-event-cal-day-events {
+    display: none;
+  }
+  .cx-theme .cx-event-cal-day-compact {
+    display: block;
+  }
+}

@@ -1,0 +1,15 @@
+/* Public content slots. Typography and element geometry come from the single
+   generated NDV0 / X4Bv stylesheet. */
+.cx-markdown { min-width: 0; font-family: var(--font-content); }
+.cx-theme .cx-markdown[data-markdown-content] { --markdown-host-font-size: var(--text-base, 14px); }
+.cx-markdown[data-markdown-content] .cx-md-task-list-item > input {
+  margin-inline: 0 var(--markdown-space);
+  accent-color: var(--cx-check);
+}
+.cx-markdown-table { min-width: 0; overflow-x: auto; }
+.cx-markdown img { max-width: 100%; height: auto; }
+.cx-markdown-figure-compact { width: 280px; max-width: 100%; }
+.cx-markdown-tasks { list-style: none; padding-inline-start: 0; }
+.cx-markdown-tasks label { display: flex; align-items: baseline; gap: 8px; }
+.cx-markdown-tasks input { flex: none; accent-color: var(--cx-check); }
+.cx-markdown mark { background: var(--cx-mark-background); color: inherit; padding: 1px 4px; border-radius: 4px; }

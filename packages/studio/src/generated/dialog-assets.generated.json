@@ -1,0 +1,58 @@
+{
+  "messages": {
+    "sidebarElectron.deleteThreadDialog.cancel": "取消",
+    "sidebarElectron.deleteThreadDialog.confirm": "删除",
+    "sidebarElectron.deleteThreadDialog.description": "此操作将永久删除该聊天、其子智能体聊天及所有关联的侧边聊天。删除后无法恢复。",
+    "sidebarElectron.deleteThreadDialog.error": "无法删除聊天。请重试。",
+    "sidebarElectron.deleteThreadDialog.success": "聊天已删除",
+    "sidebarElectron.deleteThreadDialog.title": "要删除聊天吗？",
+    "sidebarElectron.deleteThreadsDialog.description": "这将永久删除所选聊天、对应的子智能体聊天以及所有关联的侧边聊天。此操作无法撤销。",
+    "sidebarElectron.deleteThreadsDialog.error": "未能完成 {count, plural, one {# 个聊天} other {# 个聊天}}的删除操作。部分关联聊天可能已被删除。请重试。",
+    "sidebarElectron.deleteThreadsDialog.success": "{count, plural, one {已删除 # 个聊天} other {已删除 # 个聊天}}",
+    "sidebarElectron.deleteThreadsDialog.title": "要删除 {count, plural, one {# 个聊天} other {# 个聊天}}吗？"
+  },
+  "localeSource": {
+    "file": "webview/assets/async/1561.1b3fb9ee2c.js",
+    "fileSha256": "e4d8a70fb134ca073c4954bef4ab3c9fc2ce28ff0247210f7bddf7d58f7e4a83",
+    "start": 71,
+    "end": 2647492,
+    "offsetUnit": "utf16-code-units",
+    "sha256": "a58d720220736f5fb43721de3759c45aadd0dc5e6e365b0fc1193e0c7cfcf2df"
+  },
+  "F1DZ": {
+    "svg": {
+      "width": 21,
+      "height": 21,
+      "viewBox": "0 0 21 21",
+      "fill": "none",
+      "xmlns": "http://www.w3.org/2000/svg"
+    },
+    "path": {
+      "d": "M14.6549 5.57307C14.9283 5.2997 15.3718 5.2997 15.6451 5.57307C15.9185 5.84643 15.9185 6.28993 15.6451 6.5633L11.3903 10.8182L15.6451 15.0731L15.735 15.1834C15.9141 15.4551 15.8842 15.8242 15.6451 16.0633C15.4061 16.3024 15.0369 16.3322 14.7653 16.1531L14.6549 16.0633L10.4 11.8084L6.14515 16.0633C5.87178 16.3367 5.42828 16.3367 5.15492 16.0633C4.88155 15.7899 4.88155 15.3464 5.15492 15.0731L9.4098 10.8182L5.15492 6.5633L5.06507 6.45295C4.88597 6.18128 4.91584 5.81214 5.15492 5.57307C5.39399 5.33399 5.76313 5.30413 6.0348 5.48322L6.14515 5.57307L10.4 9.82795L14.6549 5.57307Z",
+      "fill": "currentColor"
+    },
+    "source": {
+      "file": "webview/assets/async/956370.aff5cce818.js",
+      "fileSha256": "84c3881d294dc4ac2892d9a58f7f60bed97cb061bde375a4fe2f1a768ea22379",
+      "start": 124858,
+      "end": 125647,
+      "offsetUnit": "utf16-code-units",
+      "sha256": "35a18a23f883048b69e927d04af1dfd2f80e4e2c64631b76e7c533833dcc2c53"
+    }
+  },
+  "fgOr": {
+    "svg": {
+      "viewBox": "0 0 20 20"
+    },
+    "path": {},
+    "source": {
+      "file": "webview/assets/async/956370.aff5cce818.js",
+      "fileSha256": "84c3881d294dc4ac2892d9a58f7f60bed97cb061bde375a4fe2f1a768ea22379",
+      "start": 1247279,
+      "end": 1248464,
+      "offsetUnit": "utf16-code-units",
+      "sha256": "b5f938bbca907dcbebccad9005a11a54765151a556d35ad585820377922ddaa5"
+    },
+    "body": "<path d=\"M14.6306 4.1307C14.9722 3.78914 15.5272 3.78942 15.8689 4.1307C16.2106 4.47241 16.2106 5.02728 15.8689 5.36899L11.2381 9.99985L15.8689 14.6307C16.2106 14.9724 16.2106 15.5273 15.8689 15.869C15.5272 16.2107 14.9724 16.2107 14.6306 15.869L9.99978 11.2381L5.36892 15.869C5.02722 16.2107 4.47235 16.2107 4.13064 15.869C3.78936 15.5272 3.78908 14.9723 4.13064 14.6307L8.7615 9.99985L4.13064 5.36899C3.78936 5.02724 3.78908 4.47227 4.13064 4.1307C4.47221 3.78914 5.02718 3.78942 5.36892 4.1307L9.99978 8.76156L14.6306 4.1307Z\" fill=\"currentColor\"/>"
+  }
+}

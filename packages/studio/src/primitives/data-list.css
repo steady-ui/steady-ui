@@ -1,0 +1,7 @@
+.cx-data-list { margin: 0; min-width: 0; font-size: var(--cx-small-size, 13px); }
+.cx-data-list-item { display: grid; grid-template-columns: minmax(0, min(var(--cx-data-list-label-width, 120px), 45%)) minmax(0, 1fr); column-gap: 12px; align-items: baseline; padding-block: 6px; }
+.cx-data-list[data-orientation="vertical"] > .cx-data-list-item { grid-template-columns: minmax(0, 1fr); row-gap: 3px; }
+.cx-data-list[data-divider] > .cx-data-list-item + .cx-data-list-item { border-block-start: 1px solid var(--cx-border); }
+.cx-data-list dt { color: var(--cx-secondary); }
+.cx-data-list dd { margin: 0; color: var(--cx-ink); }
+.cx-data-list :is(dt, dd) { overflow-wrap: anywhere; }

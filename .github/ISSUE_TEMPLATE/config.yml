@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Discussions & Questions
+    url: https://github.com/steady-ui/steady-ui/discussions
+    about: Ask questions, share projects built with Steady UI, or discuss design ideas.

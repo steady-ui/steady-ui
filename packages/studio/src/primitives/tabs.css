@@ -1,0 +1,12 @@
+.cx-tabs { display: grid; align-content: start; gap: 12px; min-width: 0; color: var(--cx-ink); }
+.cx-tabs-header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; min-width: 0; }
+.cx-tab-list { display: flex; max-width: 100%; min-width: 0; overflow-x: auto; gap: 6px; border-bottom: 1px solid var(--cx-border); }
+.cx-tab { flex: none; padding: 7px 10px 8px; margin-bottom: -1px; border-bottom: 2px solid transparent; cursor: pointer; color: var(--cx-secondary); font-size: var(--cx-small-size, 13px); font-weight: var(--cx-weight-normal, 400); white-space: nowrap; transition: color 120ms ease, border-color 120ms ease; }
+.cx-tab[data-selected] { color: var(--cx-ink); font-weight: var(--cx-weight-medium, 500); border-bottom-color: currentColor; }
+.cx-tab[data-hovered] { color: var(--cx-ink); }
+.cx-tab[data-disabled] { opacity: .45; cursor: default; }
+.cx-tabs .cx-tab[data-focus-visible], .cx-tabs .cx-tab-panel[data-focus-visible] { outline: 1px solid var(--cx-ring); outline-offset: -1px; }
+.cx-tab-panel { min-width: 0; }
+@media (forced-colors: active) {
+  .cx-tab[data-selected] { border-bottom-color: Highlight; }
+}

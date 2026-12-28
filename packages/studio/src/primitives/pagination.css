@@ -1,0 +1,16 @@
+.cx-pagination, .cx-pagination-item { display: flex; align-items: center; gap: 3px; }
+.cx-pagination { flex-wrap: wrap; font-size: var(--cx-small-size, 13px); font-variant-numeric: tabular-nums; }
+.cx-pagination button {
+  min-width: 30px; min-height: 30px; padding: 2px 6px;
+  border: 0; border-radius: 7px; background: transparent; color: var(--cx-secondary); font: inherit; cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.cx-pagination button:hover:enabled:not([aria-current=page]) { background: var(--cx-hover); color: var(--cx-ink); }
+.cx-pagination button[aria-current=page] {
+  background: var(--cx-ink);
+  color: var(--cx-surface);
+  font-weight: var(--cx-weight-semibold);
+}
+.cx-pagination button:disabled { opacity: .4; cursor: default; }
+.cx-pagination-gap { padding-inline: 3px; color: var(--cx-secondary); }
+.cx-pagination button:focus-visible { outline: 2px solid var(--cx-ring); outline-offset: -2px; }

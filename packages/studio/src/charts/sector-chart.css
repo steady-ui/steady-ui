@@ -1,0 +1,17 @@
+.cx-sector-chart { display: grid; justify-items: center; gap: 12px; min-width: 0; }
+.cx-sector-chart svg { display: block; max-width: 100%; height: auto; }
+.cx-sector-center { fill: var(--cx-ink, currentColor); font: 600 1em system-ui, sans-serif; }
+.cx-sector-empty { fill: var(--cx-secondary, currentColor); font-size: 12px; }
+.cx-sector-chart table { border-collapse: collapse; width: 100%; font-size: var(--cx-small-size, 13px); font-variant-numeric: tabular-nums; }
+.cx-sector-chart :is(th, td) { text-align: end; padding: 3px 6px; font-weight: normal; }
+.cx-sector-chart th:first-child { text-align: start; overflow-wrap: anywhere; }
+.cx-sector-chart thead { color: var(--cx-secondary, currentColor); border-bottom: 1px solid var(--cx-border, #8885); }
+.cx-sector-chart tbody i { display: inline-block; width: 8px; height: 8px; margin-inline-end: 6px; border-radius: 2px; }
+.cx-sector-chart tr[data-active] { background: var(--cx-hover); }
+.cx-sector-chart svg [role=button], .cx-sector-chart tr:has(.cx-sector-action) { cursor: pointer; }
+.cx-sector-chart svg [data-active] { filter: drop-shadow(0 0 1px var(--cx-ink)); }
+.cx-sector-chart svg [role=button]:focus-visible { outline: 1px solid var(--cx-ring); }
+.cx-sector-action { border: 0; background: transparent; color: inherit; font: inherit; padding: 0; text-align: start; cursor: pointer; }
+.cx-sector-action[aria-pressed=true] { font-weight: var(--cx-weight-semibold); }
+.cx-sector-action:focus-visible { outline: 1px solid var(--cx-ring); outline-offset: 2px; }
+.cx-sector-center { pointer-events: none; }

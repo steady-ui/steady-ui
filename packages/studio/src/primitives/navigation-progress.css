@@ -1,0 +1,23 @@
+.cx-navigation-progress {
+  position: relative;
+  width: 100%;
+  height: 2px;
+  pointer-events: none;
+  visibility: hidden;
+}
+.cx-navigation-progress:not([data-embedded]) { position: fixed; z-index: 45; inset: 0 0 auto; }
+.cx-navigation-progress[data-active] { visibility: visible; }
+.cx-navigation-progress > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--cx-ink);
+  transform-origin: left center;
+}
+.cx-navigation-progress:dir(rtl) > span { transform-origin: right center; }
+@media (prefers-reduced-motion: no-preference) {
+  .cx-navigation-progress[data-active] > span { transition: transform 180ms ease-out; }
+}
+@media (forced-colors: active) {
+  .cx-navigation-progress > span { background: Highlight; forced-color-adjust: none; }
+}

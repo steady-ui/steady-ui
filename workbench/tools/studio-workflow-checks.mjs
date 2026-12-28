@@ -1,0 +1,180 @@
+import assert from 'node:assert/strict'
+import path from 'node:path'
+
+export async function checkWorkflows(page, origin, out, browser, width) {
+  const go = async sample => {
+    await page.goto(origin + '/' + sample + '.html')
+    await page.locator('#root .cx-theme').first().waitFor()
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, sample + ' overflow')
+  }
+  const button = name => page.getByRole('button', { name, exact: true })
+  const text = value => page.getByText(value, { exact: true }).first().waitFor()
+  const field = name => page.locator('input[name="' + name + '"]')
+  const save = () => button('保存').click()
+  const capture = id => page.screenshot({ path: path.join(out, browser + '-' + width + '-' + id + '.png') })
+
+  await go('form')
+  await field('title').fill('重复')
+  await save()
+  await text('名称已存在')
+  await button('重置').click()
+  assert.equal(await field('title').inputValue(), '')
+  await field('title').fill('周报')
+  await page.getByRole('checkbox').click()
+  await field('email').fill('a@b.org')
+  await capture('form')
+  await save()
+  await text('已保存 周报')
+
+  await go('form-field')
+  await field('confirm').fill('ABC')
+  await field('code').fill('DEF')
+  await text('两次输入不一致')
+  await field('confirm').fill('DEF')
+  await button('确认').click()
+  await text('DEF')
+
+  await go('form-list')
+  await button('添加收件人').click()
+  await field('recipients.1.name').fill('阿林')
+  await save()
+  await text('已保存 2 人')
+  await button('移除').first().click()
+  assert.equal(await field('recipients.0.name').inputValue(), '阿林')
+
+  await go('filter-builder')
+  await page.getByLabel('条件值').fill('2')
+  await text('平台组、研究组')
+  await button('添加条件组').click()
+  await capture('filter')
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width)
+  await page.getByLabel('条件值').last().fill('平台组')
+  await text('平台组')
+
+  await go('saved-views')
+  await save()
+  await page.getByLabel('视图名称').fill('我的视图')
+  await save()
+  await page.getByLabel('搜索团队').fill('其他组')
+  await page.getByRole('checkbox').click()
+  await page.getByRole('button', {name: /最新优先/}).click()
+  await page.getByText('最早优先', {exact:true}).click()
+  await button('应用').click()
+  assert.equal(await page.getByLabel('搜索团队').inputValue(), '研究组')
+  assert.ok(await page.getByRole('checkbox').isChecked())
+  await page.getByRole('button', {name: /最新优先/}).waitFor()
+
+  await go('search-filter-bar')
+  await page.getByLabel('搜索', { exact: true }).fill('研发')
+  await page.getByRole('checkbox').click()
+  await button('重置').click()
+  assert.equal(await page.getByRole('checkbox').isChecked(), false)
+  assert.equal(await page.getByLabel('搜索', { exact: true }).inputValue(), '')
+
+  await go('editable-field')
+  await button('编辑').click()
+  await page.getByLabel('任务名称').fill('初审')
+  await page.keyboard.press('Enter')
+  await text('初审')
+
+  await go('descriptions')
+  await text('策略研究')
+  await go('detail-panel')
+  await button('查看详情').click()
+  await text('策略评审')
+  await page.keyboard.press('Escape')
+  await page.getByRole('dialog').waitFor({state:'hidden'})
+
+  for (const sample of ['modal-form','drawer-form']) {
+    await go(sample)
+    await button('编辑').click()
+    await field('name').fill('')
+    await save()
+    await text('此项必填')
+    await field('name').fill('每日简报')
+    await save()
+    await page.getByRole('dialog').waitFor({state:'hidden'})
+    await text('每日简报')
+  }
+
+  await go('wizard')
+  await page.getByLabel('名称').fill('')
+  await button('下一步').click()
+  await text('请填写名称')
+  await page.getByLabel('名称').fill('月报')
+  await button('下一步').click()
+  await text('即将创建 月报')
+  await button('上一步').press('Enter')
+  assert.equal(await page.getByLabel('名称').inputValue(), '月报')
+  await button('下一步').press('Enter')
+  await button('完成').click()
+  await text('已创建 月报')
+
+  await go('async-boundary')
+  await button('重试').click()
+  await text('已同步 12 条记录')
+  await go('provider')
+  await page.getByText('English', {exact:true}).click()
+  await page.getByLabel('Search', {exact:true}).waitFor()
+  assert.match(await page.locator('output').innerText(), /\$1,280/)
+
+  await go('scope')
+  await page.locator('#root > [data-theme="light"]').waitFor()
+  await page.evaluate(() => document.documentElement.classList.add('dark'))
+  await page.locator('#root > [data-theme="dark"]').waitFor()
+  assert.equal(await page.locator('form').evaluate(form => new FormData(form).get('alerts')), 'yes')
+  await button('Open').click()
+  await page.locator('#portal [role="dialog"][lang="en-US"][data-theme="dark"][data-cx-density="compact"][data-cx-motion="reduced"]').waitFor()
+  await button('Close').click()
+  await page.getByRole('dialog').waitFor({state:'hidden'})
+  await page.waitForFunction(() => document.activeElement?.textContent?.trim() === 'Open')
+  await page.evaluate(() => {
+    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' })
+    const panel = document.querySelector('.cx-wizard-content > div')
+    panel.scrollTop = panel.scrollHeight
+  })
+  const position = () => page.locator('.cx-stepper').evaluate(node => [scrollY, node.getBoundingClientRect().top])
+  const before = await position()
+  assert.ok(before[0] > 0)
+  for (const keyboard of [false, true]) {
+    const activate = label => keyboard ? button(label).press('Enter') : button(label).click()
+    await activate('Next')
+    await text('Ready')
+    assert.deepEqual(await position(), before)
+    await activate('Back')
+    await text('Start')
+    assert.deepEqual(await position(), before)
+  }
+}
+
+export async function checkLazyView(page, origin, renderer) {
+  const requests = []
+  const record = request => {
+    if (new URL(request.url()).pathname === '/' + renderer) requests.push(request.url())
+  }
+  page.on('request', record)
+  try {
+    await page.goto(origin + '/lazy.html')
+    const press = name => page.getByRole('button', {name,exact:true}).click()
+    const row = page.locator('.cx-data-grid-row[aria-rowindex="2"]')
+    await row.waitFor()
+    const height = () => row.evaluate(el=>el.style.blockSize)
+    assert.equal(await height(), '32px')
+    await press('Toggle density')
+    assert.equal(await height(), '40px')
+    const resize = page.getByRole('separator', {name:'Resize Member column'})
+    assert.equal(await resize.getAttribute('aria-valuetext'), '146 px')
+    await resize.press('ArrowRight')
+    assert.equal(await resize.getAttribute('aria-valuetext'), '162 px')
+    await press('Notify')
+    await page.locator('#portal .cx-toaster').getByText('Saved',{exact:true}).waitFor()
+    assert.equal(requests.length, 0, 'Diff renderer requested before opening a patch')
+    for (let round=0; round<2; round++) {
+      await press('Toggle patch')
+      await page.locator('diffs-container [data-line]').filter({hasText:'reviewed'}).first().waitFor()
+      assert.equal(requests.length, 1, 'Diff renderer must load only on first use')
+      await press('Toggle patch')
+      await page.locator('diffs-container').waitFor({state:'detached'})
+    }
+  } finally { page.off('request', record) }
+}

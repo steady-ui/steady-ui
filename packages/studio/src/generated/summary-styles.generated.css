@@ -1,0 +1,14 @@
+/* MIZk slots / yf2D text: copied source rules and keyframes. */
+.cx-theme .cx-marquee{--marquee-speed-em-per-second:2;--marquee-gap:1.15em;--marquee-left-fade:.571429em;--marquee-right-fade:1.14286em;--marquee-scroll-direction:-1;--marquee-mask-direction:to right;white-space:nowrap;width:100%;min-width:0;display:block}
+.cx-theme .cx-marquee:dir(rtl){--marquee-scroll-direction:1;--marquee-mask-direction:to left}
+.cx-theme .cx-marquee-clip{width:calc(100% + var(--marquee-left-fade));min-width:0;margin-inline-start:calc(-1 * var(--marquee-left-fade));display:block;overflow:hidden}
+.cx-theme .cx-marquee-track{gap:var(--marquee-gap);min-width:max-content;padding-inline-start:var(--marquee-left-fade);display:inline-flex}
+.cx-theme .cx-marquee-content{min-width:max-content;display:inline-block}
+.cx-theme .cx-marquee-overflow{-webkit-mask-image:linear-gradient(var(--marquee-mask-direction), transparent, #000 var(--marquee-left-fade), #000 calc(100% - var(--marquee-right-fade)), transparent);mask-image:linear-gradient(var(--marquee-mask-direction), transparent, #000 var(--marquee-left-fade), #000 calc(100% - var(--marquee-right-fade)), transparent);mask-size:100% 100%;mask-repeat:no-repeat}
+.cx-theme .cx-marquee-overflow:dir(rtl){mask-position:100% 0}
+.cx-theme .cx-marquee-animate .cx-marquee-scrolling,.cx-theme .group:hover .cx-marquee-group-hover .cx-marquee-scrolling{animation:marqueeTextScroll-vRgqyp var(--marquee-duration) var(--marquee-scroll-timing) infinite;will-change:transform}
+.cx-theme .cx-marquee-animate.cx-marquee-stop .cx-marquee-scrolling,.cx-theme .group:hover .cx-marquee-group-hover.cx-marquee-stop .cx-marquee-scrolling{animation-iteration-count:1;animation-fill-mode:forwards}
+.cx-theme .cx-marquee-animate.cx-marquee-stop .cx-marquee-overflow,.cx-theme .group:hover .cx-marquee-group-hover.cx-marquee-stop .cx-marquee-overflow{animation:marqueeTextFadeRightMask-bd4Ijj var(--marquee-duration) linear forwards}
+.cx-theme .cx-summary-glyph{flex-shrink:0}
+@keyframes marqueeTextScroll-vRgqyp{to{transform:translateX(calc(var(--marquee-scroll-direction) * var(--marquee-scroll-distance)))}}
+@keyframes marqueeTextFadeRightMask-bd4Ijj{75%{mask-size:100% 100%}to{-webkit-mask-size:calc(100% + var(--marquee-right-fade)) 100%;mask-size:calc(100% + var(--marquee-right-fade)) 100%}}

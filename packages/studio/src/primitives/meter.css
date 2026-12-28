@@ -1,0 +1,98 @@
+.cx-theme .cx-meter {
+  display: grid;
+  gap: 6px;
+  min-inline-size: 0;
+  font-size: var(--cx-small-size, 13px);
+}
+
+.cx-theme .cx-meter-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  min-inline-size: 0;
+}
+
+.cx-theme .cx-meter[data-hide-label] .cx-meter-heading {
+  justify-content: flex-end;
+}
+
+.cx-theme .cx-meter-label {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--cx-secondary);
+}
+
+.cx-theme .cx-meter-value {
+  flex: none;
+  color: var(--cx-ink);
+  font-weight: var(--cx-weight-medium, 500);
+  font-variant-numeric: tabular-nums;
+}
+
+.cx-theme .cx-meter-track {
+  display: flex;
+  align-items: stretch;
+  gap: 1px;
+  inline-size: 100%;
+  block-size: 6px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: light-dark(rgb(0 0 0 / .07), rgb(255 255 255 / .1));
+}
+
+.cx-theme .cx-meter[data-size='sm'] .cx-meter-track { block-size: 4px; }
+.cx-theme .cx-meter[data-size='lg'] .cx-meter-track { block-size: 8px; }
+
+.cx-theme .cx-meter-fill,
+.cx-theme .cx-meter-segment {
+  display: block;
+  block-size: 100%;
+  min-inline-size: 0;
+}
+
+.cx-theme .cx-meter-fill {
+  border-radius: 999px;
+  background: var(--cx-meter-fill, var(--cx-finance-blue, #3b82f6));
+}
+
+.cx-theme .cx-meter-segment:first-child {
+  border-start-start-radius: 999px;
+  border-end-start-radius: 999px;
+}
+
+.cx-theme .cx-meter-segment:last-child {
+  border-start-end-radius: 999px;
+  border-end-end-radius: 999px;
+}
+
+.cx-theme .cx-meter[data-tone='neutral'] {
+  --cx-meter-fill: light-dark(#52525b, #a1a1aa);
+}
+.cx-theme .cx-meter[data-tone='accent'] {
+  --cx-meter-fill: var(--cx-finance-blue, #3b82f6);
+}
+.cx-theme .cx-meter[data-tone='success'] {
+  --cx-meter-fill: light-dark(#15803d, #4ade80);
+}
+.cx-theme .cx-meter[data-tone='warning'] {
+  --cx-meter-fill: light-dark(#b45309, #eab308);
+}
+.cx-theme .cx-meter[data-tone='danger'] {
+  --cx-meter-fill: light-dark(#b91c1c, #f87171);
+}
+
+.cx-theme .cx-meter-description {
+  color: var(--cx-tertiary);
+  font-size: var(--cx-caption-size, 12px);
+  line-height: 1.45;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cx-theme .cx-meter-fill,
+  .cx-theme .cx-meter-segment {
+    transition: width 180ms ease;
+  }
+}

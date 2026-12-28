@@ -1,0 +1,4 @@
+/* zLIa.pd numeric field pseudoelements; utilities share source-utilities.generated.css. */
+.cx-theme .cx-number-field{appearance:textfield}
+.cx-theme .cx-number-field::-webkit-outer-spin-button{appearance:none;margin:0}
+.cx-theme .cx-number-field::-webkit-inner-spin-button{appearance:none;margin:0}

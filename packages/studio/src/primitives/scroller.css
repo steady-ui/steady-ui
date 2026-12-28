@@ -1,0 +1,11 @@
+.cx-scroller { display: grid; grid-template-columns: 28px minmax(0, 1fr) 28px; gap: 4px; align-items: center; min-width: 0; }
+.cx-scroller-track { display: flex; gap: var(--cx-scroller-gap, 8px); }
+.cx-scroller-track > * { flex: none; }
+.cx-scroller-viewport { overscroll-behavior-x: contain; }
+.cx-scroller-control { display: grid; place-items: center; padding: 0; width: 28px; height: 28px; border: 1px solid var(--cx-border); border-radius: 6px; color: var(--cx-ink); background: transparent; cursor: pointer; }
+.cx-scroller-control[aria-disabled="true"] { opacity: .38; cursor: default; }
+.cx-scroller-control:hover[aria-disabled="false"] { background: var(--cx-hover); }
+.cx-scroller-control:focus-visible { outline: 1px solid var(--cx-ring, Highlight); outline-offset: 1px; }
+@media (prefers-reduced-motion: no-preference) {
+  .cx-scroller-viewport { scroll-behavior: smooth; }
+}

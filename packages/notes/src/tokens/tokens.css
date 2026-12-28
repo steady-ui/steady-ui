@@ -1,0 +1,129 @@
+.jn-theme {
+  color-scheme: light;
+  --jn-font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'PingFang SC', sans-serif;
+  --jn-mono: 'SF Mono', ui-monospace, Menlo, monospace;
+  --jn-bg: #f7f7f8;
+  --jn-surface: #fff;
+  --jn-card: #fff;
+  --jn-hover: #f2f2f4;
+  --jn-ink: #0f1012;
+  --jn-secondary: #4e5058;
+  --jn-muted: #696c76;
+  --jn-line: rgba(15, 16, 18, .08);
+  --jn-line-strong: rgba(15, 16, 18, .15);
+  --jn-card-line: var(--jn-line);
+  --jn-blue: #2563eb;
+  --jn-green: #087859;
+  --jn-amber: #8a530f;
+  --jn-violet: #7250a5;
+  --jn-red: #ae3e4b;
+  --jn-blue-soft: rgba(37, 99, 235, .09);
+  --jn-mark-blue: rgba(37, 99, 235, .13);
+  --jn-mark-green: rgba(16, 185, 129, .14);
+  --jn-mark-amber: rgba(217, 153, 38, .18);
+  --jn-radius: 10px;
+  --jn-control: 8px;
+  --jn-filter-radius: 7px;
+  --jn-reading-radius: 14px;
+  --jn-shadow: 0 1px 2px rgba(15, 16, 18, .03);
+  --jn-hover-shadow: 0 8px 22px rgba(15, 16, 18, .06);
+  --jn-edge: clamp(16px, 3vw, 36px);
+  --jn-reader-sticky-top: 68px;
+  --jn-prose-size: 16px;
+  --jn-prose-line: 1.8;
+  font: 14px/1.5 var(--jn-font);
+  color: var(--jn-ink);
+  background: var(--jn-bg);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
+.jn-theme[data-theme="dark"] {
+  color-scheme: dark;
+  --jn-bg: #0d0e10;
+  --jn-surface: #141518;
+  --jn-card: #141518;
+  --jn-hover: #1c1d21;
+  --jn-ink: #f2f3f5;
+  --jn-secondary: #9ea2ac;
+  --jn-muted: #9296a1;
+  --jn-line: rgba(255, 255, 255, .08);
+  --jn-line-strong: rgba(255, 255, 255, .16);
+  --jn-card-line: rgba(255, 255, 255, .085);
+  --jn-blue: #60a5fa;
+  --jn-green: #79c7ae;
+  --jn-amber: #e0b476;
+  --jn-violet: #c1a7e8;
+  --jn-red: #e99da6;
+  --jn-blue-soft: rgba(96, 165, 250, .15);
+  --jn-mark-blue: rgba(96, 165, 250, .22);
+  --jn-mark-green: rgba(52, 211, 153, .18);
+  --jn-mark-amber: rgba(231, 167, 60, .2);
+  --jn-shadow: none;
+  --jn-hover-shadow: 0 12px 28px rgba(0, 0, 0, .45);
+}
+
+.jn-theme[data-preset="pure"] {
+  --jn-bg: #fff;
+  --jn-surface: #f6f6f7;
+  --jn-card: #f7f7f8;
+  --jn-hover: #efeff1;
+  --jn-card-line: transparent;
+  --jn-radius: 16px;
+  --jn-control: 999px;
+  --jn-filter-radius: 999px;
+  --jn-shadow: none;
+}
+
+.jn-theme[data-preset="pure"][data-theme="dark"] {
+  --jn-bg: #0a0a0b;
+  --jn-surface: #141416;
+  --jn-card: #131315;
+  --jn-hover: #1b1b1e;
+}
+
+.jn-theme, .jn-theme *, .jn-theme *::before, .jn-theme *::after { box-sizing: border-box; }
+.jn-theme :where(button, input, select, textarea) { font: inherit; color: inherit; }
+.jn-theme :where(button) { cursor: pointer; }
+.jn-theme :where(button:disabled) { cursor: default; }
+.jn-theme :where(h1, h2, h3, h4, p, figure, blockquote, pre) { margin: 0; }
+.jn-theme :where(img) { display: block; max-inline-size: 100%; }
+.jn-theme :where(a) { color: var(--jn-blue); }
+.jn-theme :focus-visible { outline: 2px solid var(--jn-blue); outline-offset: 3px; }
+.jn-theme .jn-mono { font-family: var(--jn-mono); font-variant-numeric: tabular-nums; }
+
+.jn-theme .jn-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-block-size: 32px;
+  padding: 6px 12px;
+  border: 1px solid var(--jn-line);
+  border-radius: var(--jn-control);
+  background: var(--jn-surface);
+  color: var(--jn-secondary);
+  font-size: 12.5px;
+  font-weight: 550;
+  text-decoration: none;
+}
+.jn-theme .jn-button:hover { color: var(--jn-ink); border-color: var(--jn-line-strong); }
+.jn-theme .jn-button:disabled { opacity: .55; }
+.jn-theme .jn-button:is(.jn-primary, [aria-pressed="true"]) {
+  background: var(--jn-ink);
+  color: var(--jn-bg);
+  border-color: transparent;
+}
+.jn-theme .jn-button.jn-primary:hover:not(:disabled) { opacity: .86; }
+
+.jn-theme .jn-sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

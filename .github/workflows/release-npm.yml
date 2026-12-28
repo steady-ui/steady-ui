@@ -1,0 +1,123 @@
+name: Publish to npm
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Package to publish (studio, notes, or all)
+        required: true
+        default: notes
+        type: choice
+        options:
+          - notes
+          - studio
+          - all
+      dry_run:
+        description: Dry run without publishing to npm
+        required: true
+        default: true
+        type: boolean
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm-release
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: workbench
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          cache: npm
+          cache-dependency-path: workbench/package-lock.json
+
+      - run: npm ci
+
+      - name: Preflight leak guard
+        working-directory: .
+        run: |
+          node - <<'EOF'
+          import fs from 'node:fs'
+          import path from 'node:path'
+
+          const forbidden = [
+            /\/Users\/[a-z0-9._-]+\//i,
+            /C:\\Users\\[^\\]+\\/i,
+            /\.env\.mirror/i,
+          ]
+          const roots = ['packages/studio/src', 'packages/notes/src', 'packages/studio/AI-GUIDE.md', 'packages/notes/AI-GUIDE.md', 'packages/studio/README.md', 'packages/notes/README.md']
+          const hits = []
+          function scan(target) {
+            if (!fs.existsSync(target)) return
+            const stat = fs.statSync(target)
+            if (stat.isDirectory()) {
+              for (const ent of fs.readdirSync(target, { withFileTypes: true })) {
+                if (ent.name === 'generated' || ent.name === 'node_modules') continue
+                scan(path.join(target, ent.name))
+              }
+              return
+            }
+            if (!/\.(tsx?|css|md|json)$/.test(target)) return
+            const text = fs.readFileSync(target, 'utf8')
+            for (const pattern of forbidden) {
+              if (pattern.test(text)) hits.push(`${target} matched ${pattern}`)
+            }
+          }
+          for (const r of roots) scan(r)
+          if (hits.length) {
+            console.error('Public publish blocked by preflight leak guard:\n' + hits.join('\n'))
+            process.exit(1)
+          }
+          console.log('Preflight leak guard passed.')
+          EOF
+
+      - name: Build, pack, and test
+        run: |
+          TARGET="${{ github.event.inputs.target || 'all' }}"
+          npm run check
+          npm test
+          if [ "$TARGET" = "studio" ] || [ "$TARGET" = "all" ]; then
+            npm run pack:steady-ui
+            npm run check:studio-api
+          fi
+          if [ "$TARGET" = "notes" ] || [ "$TARGET" = "all" ]; then
+            npm run pack:notes
+          fi
+
+      - name: Publish packages to public npm with provenance
+        working-directory: .
+        run: |
+          TARGET="${{ github.event.inputs.target || 'all' }}"
+          DRY="${{ github.event.inputs.dry_run || 'false' }}"
+          DRY_FLAG=""
+          if [ "$DRY" = "true" ]; then
+            DRY_FLAG="--dry-run"
+          fi
+
+          publish_pkg() {
+            local dir="$1"
+            local is_private
+            is_private=$(node -p "Boolean(require('./' + process.argv[1] + '/package.json').private)" "$dir")
+            if [ "$is_private" = "true" ]; then
+              echo "Skipping $dir: package.json still has private=true. Remove it once OSS asset cleanup is complete."
+              exit 1
+            fi
+            (cd "$dir" && npm publish --access public --provenance $DRY_FLAG)
+          }
+
+          if [ "$TARGET" = "studio" ] || [ "$TARGET" = "all" ]; then
+            publish_pkg "packages/studio"
+          fi
+          if [ "$TARGET" = "notes" ] || [ "$TARGET" = "all" ]; then
+            publish_pkg "packages/notes"
+          fi

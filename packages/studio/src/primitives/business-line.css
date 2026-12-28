@@ -1,0 +1,7 @@
+.cx-business-line {
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  font-size: var(--cx-small-size); min-width: 0; color: var(--cx-ink);
+}
+.cx-business-line > * { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.cx-business-line > :is(.cx-input-surface, .cx-field, input) { flex: 1 1 140px; }
+.cx-business-line > strong { font-weight: var(--cx-weight-medium); }

@@ -1,0 +1,27 @@
+.cx-waffle {
+  margin: 0;
+  min-width: 0;
+  container-type: inline-size;
+  color: var(--cx-ink, CanvasText);
+  font-variant-numeric: tabular-nums;
+}
+.cx-waffle figcaption {
+  margin-block-end: 12px;
+  font-size: var(--cx-body-size, 14px);
+  font-weight: var(--cx-weight-semibold, 600);
+  overflow-wrap: anywhere;
+}
+.cx-waffle-body { display: grid; align-items: center; gap: 12px; }
+.cx-waffle-plot { display: grid; justify-items: center; gap: 6px; min-width: 0; }
+.cx-waffle-grid { display: grid; max-width: 100%; }
+.cx-waffle-grid > span { aspect-ratio: 1; border-radius: 1px; background: var(--cx-border, #8885); }
+.cx-waffle-empty { color: var(--cx-secondary, currentColor); font-size: var(--cx-caption-size, 11px); }
+.cx-waffle table { width: 100%; min-width: 0; border-collapse: collapse; font-size: var(--cx-small-size, 13px); }
+.cx-waffle :is(th, td) { padding: 4px 3px; text-align: end; font-weight: normal; overflow-wrap: anywhere; }
+.cx-waffle th:first-child { text-align: start; }
+.cx-waffle thead { color: var(--cx-secondary, currentColor); border-bottom: 1px solid var(--cx-border, #8885); }
+.cx-waffle-label { display: flex; align-items: baseline; gap: 6px; }
+.cx-waffle-label i { flex: 0 0 7px; height: 7px; border-radius: 1px; }
+@container (min-width: 330px) {
+  .cx-waffle-body:has(> table) { grid-template-columns: minmax(0, 164px) minmax(0, 1fr); gap: 16px; }
+}

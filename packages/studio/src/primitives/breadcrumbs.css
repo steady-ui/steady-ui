@@ -1,0 +1,8 @@
+.cx-breadcrumbs { font-size: var(--cx-small-size, 13px); color: var(--cx-secondary); }
+.cx-breadcrumbs ol, .cx-breadcrumbs li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 0; margin: 0; list-style: none; }
+.cx-breadcrumbs li { flex-wrap: nowrap; min-width: 0; }
+.cx-breadcrumbs svg { flex: none; width: 14px; height: 14px; }
+.cx-breadcrumb-link { display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
+button.cx-breadcrumb-link { padding: 0; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.cx-breadcrumbs [aria-current], .cx-breadcrumbs :is(a, button.cx-breadcrumb-link):hover { color: var(--cx-ink); }
+.cx-breadcrumb-link:focus-visible { outline: 1px solid var(--cx-ring); outline-offset: 2px; }

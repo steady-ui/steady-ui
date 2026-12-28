@@ -1,0 +1,65 @@
+.cx-json-viewer {
+  min-width: 0;
+  border: 1px solid var(--cx-border);
+  border-radius: 12px;
+  background: var(--cx-card-surface);
+  color: var(--cx-ink);
+}
+.cx-json-viewer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 6px;
+  border-block-end: 1px solid var(--cx-border);
+}
+.cx-theme .cx-json-viewer-copy {
+  margin-inline-start: auto;
+  min-height: 32px;
+  padding-inline: 8px;
+  border-radius: 8px;
+  font-size: var(--cx-small-size);
+}
+.cx-json-tree,
+.cx-json-tree ul { list-style: none; }
+.cx-json-tree {
+  padding: 6px;
+  font: 13px/1.5 var(--font-mono, monospace);
+}
+.cx-json-tree ul {
+  margin-inline-start: 10px;
+  padding-inline-start: 9px;
+  border-inline-start: 1px solid var(--cx-border);
+}
+.cx-json-tree-toggle,
+.cx-json-tree-line {
+  min-height: 24px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.cx-json-tree-toggle {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  max-width: 100%;
+  padding: 2px 5px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.cx-json-tree-toggle > .cx-icon-glyph { flex: none; align-self: center; color: var(--cx-secondary); }
+.cx-json-tree-toggle:hover { background: var(--cx-hover); }
+.cx-json-tree-toggle:focus-visible,
+.cx-json-viewer-copy:focus-visible { outline: 1px solid var(--cx-ring); outline-offset: -1px; }
+.cx-json-tree-line { padding: 2px 5px 2px 24px; }
+.cx-json-tree-count, .cx-json-tree-root-label { color: var(--cx-secondary); font-size: 11px; }
+.cx-json-tree-count { flex: none; }
+.cx-json-tree [data-json-type='key'] { color: var(--cx-ink); font-weight: var(--cx-weight-medium); }
+.cx-json-tree [data-json-type='string'] { color: light-dark(#336445, #9dc8ab); }
+.cx-json-tree [data-json-type='number'] { color: light-dark(#2d587d, #9abae1); }
+.cx-json-tree [data-json-type='boolean'] { color: light-dark(#705182, #c6b0d9); }
+.cx-json-tree [data-json-type='null'] { color: var(--cx-secondary); }

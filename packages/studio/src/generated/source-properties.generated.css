@@ -1,0 +1,95 @@
+/* Original private CSS property registrations, shared by every component. */
+@property --cx-source-border-style{syntax:"*";inherits:false;initial-value:solid}
+@property --cx-source-translate-x{syntax:"*";inherits:false;initial-value:0}
+@property --cx-source-translate-y{syntax:"*";inherits:false;initial-value:0}
+@property --cx-source-translate-z{syntax:"*";inherits:false;initial-value:0}
+@property --cx-source-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}
+@property --cx-source-shadow-color{syntax:"*";inherits:false}
+@property --cx-source-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}
+@property --cx-source-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}
+@property --cx-source-inset-shadow-color{syntax:"*";inherits:false}
+@property --cx-source-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}
+@property --cx-source-ring-color{syntax:"*";inherits:false}
+@property --cx-source-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}
+@property --cx-source-inset-ring-color{syntax:"*";inherits:false}
+@property --cx-source-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}
+@property --cx-source-ring-inset{syntax:"*";inherits:false}
+@property --cx-source-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}
+@property --cx-source-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}
+@property --cx-source-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}
+@property --cx-source-duration{syntax:"*";inherits:false}
+@property --cx-source-ease{syntax:"*";inherits:false}
+@property --cx-source-border-spacing-x{syntax:"<length>";inherits:false;initial-value:0}
+@property --cx-source-border-spacing-y{syntax:"<length>";inherits:false;initial-value:0}
+@property --cx-source-scale-x{syntax:"*";inherits:false;initial-value:1}
+@property --cx-source-scale-y{syntax:"*";inherits:false;initial-value:1}
+@property --cx-source-scale-z{syntax:"*";inherits:false;initial-value:1}
+@property --cx-source-rotate-x{syntax:"*";inherits:false}
+@property --cx-source-rotate-y{syntax:"*";inherits:false}
+@property --cx-source-rotate-z{syntax:"*";inherits:false}
+@property --cx-source-skew-x{syntax:"*";inherits:false}
+@property --cx-source-skew-y{syntax:"*";inherits:false}
+@property --cx-source-pan-x{syntax:"*";inherits:false}
+@property --cx-source-pan-y{syntax:"*";inherits:false}
+@property --cx-source-pinch-zoom{syntax:"*";inherits:false}
+@property --cx-source-scroll-snap-strictness{syntax:"*";inherits:false;initial-value:proximity}
+@property --cx-source-space-y-reverse{syntax:"*";inherits:false;initial-value:0}
+@property --cx-source-space-x-reverse{syntax:"*";inherits:false;initial-value:0}
+@property --cx-source-divide-x-reverse{syntax:"*";inherits:false;initial-value:0}
+@property --cx-source-divide-y-reverse{syntax:"*";inherits:false;initial-value:0}
+@property --cx-source-gradient-position{syntax:"*";inherits:false}
+@property --cx-source-gradient-from{syntax:"<color>";inherits:false;initial-value:#0000}
+@property --cx-source-gradient-via{syntax:"<color>";inherits:false;initial-value:#0000}
+@property --cx-source-gradient-to{syntax:"<color>";inherits:false;initial-value:#0000}
+@property --cx-source-gradient-stops{syntax:"*";inherits:false}
+@property --cx-source-gradient-via-stops{syntax:"*";inherits:false}
+@property --cx-source-gradient-from-position{syntax:"<length-percentage>";inherits:false;initial-value:0%}
+@property --cx-source-gradient-via-position{syntax:"<length-percentage>";inherits:false;initial-value:50%}
+@property --cx-source-gradient-to-position{syntax:"<length-percentage>";inherits:false;initial-value:100%}
+@property --cx-source-mask-linear{syntax:"*";inherits:false;initial-value:linear-gradient(#fff, #fff)}
+@property --cx-source-mask-radial{syntax:"*";inherits:false;initial-value:linear-gradient(#fff, #fff)}
+@property --cx-source-mask-conic{syntax:"*";inherits:false;initial-value:linear-gradient(#fff, #fff)}
+@property --cx-source-mask-left{syntax:"*";inherits:false;initial-value:linear-gradient(#fff, #fff)}
+@property --cx-source-mask-right{syntax:"*";inherits:false;initial-value:linear-gradient(#fff, #fff)}
+@property --cx-source-mask-bottom{syntax:"*";inherits:false;initial-value:linear-gradient(#fff, #fff)}
+@property --cx-source-mask-top{syntax:"*";inherits:false;initial-value:linear-gradient(#fff, #fff)}
+@property --cx-source-mask-bottom-from-position{syntax:"*";inherits:false;initial-value:0%}
+@property --cx-source-mask-bottom-to-position{syntax:"*";inherits:false;initial-value:100%}
+@property --cx-source-mask-bottom-from-color{syntax:"*";inherits:false;initial-value:black}
+@property --cx-source-mask-bottom-to-color{syntax:"*";inherits:false;initial-value:transparent}
+@property --cx-source-leading{syntax:"*";inherits:false}
+@property --cx-source-font-weight{syntax:"*";inherits:false}
+@property --cx-source-tracking{syntax:"*";inherits:false}
+@property --cx-source-ordinal{syntax:"*";inherits:false}
+@property --cx-source-slashed-zero{syntax:"*";inherits:false}
+@property --cx-source-numeric-figure{syntax:"*";inherits:false}
+@property --cx-source-numeric-spacing{syntax:"*";inherits:false}
+@property --cx-source-numeric-fraction{syntax:"*";inherits:false}
+@property --cx-source-outline-style{syntax:"*";inherits:false;initial-value:solid}
+@property --cx-source-blur{syntax:"*";inherits:false}
+@property --cx-source-brightness{syntax:"*";inherits:false}
+@property --cx-source-contrast{syntax:"*";inherits:false}
+@property --cx-source-grayscale{syntax:"*";inherits:false}
+@property --cx-source-hue-rotate{syntax:"*";inherits:false}
+@property --cx-source-invert{syntax:"*";inherits:false}
+@property --cx-source-opacity{syntax:"*";inherits:false}
+@property --cx-source-saturate{syntax:"*";inherits:false}
+@property --cx-source-sepia{syntax:"*";inherits:false}
+@property --cx-source-drop-shadow{syntax:"*";inherits:false}
+@property --cx-source-drop-shadow-color{syntax:"*";inherits:false}
+@property --cx-source-drop-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}
+@property --cx-source-drop-shadow-size{syntax:"*";inherits:false}
+@property --cx-source-backdrop-blur{syntax:"*";inherits:false}
+@property --cx-source-backdrop-brightness{syntax:"*";inherits:false}
+@property --cx-source-backdrop-contrast{syntax:"*";inherits:false}
+@property --cx-source-backdrop-grayscale{syntax:"*";inherits:false}
+@property --cx-source-backdrop-hue-rotate{syntax:"*";inherits:false}
+@property --cx-source-backdrop-invert{syntax:"*";inherits:false}
+@property --cx-source-backdrop-opacity{syntax:"*";inherits:false}
+@property --cx-source-backdrop-saturate{syntax:"*";inherits:false}
+@property --cx-source-backdrop-sepia{syntax:"*";inherits:false}
+@property --cx-source-contain-size{syntax:"*";inherits:false}
+@property --cx-source-contain-layout{syntax:"*";inherits:false}
+@property --cx-source-contain-paint{syntax:"*";inherits:false}
+@property --cx-source-contain-style{syntax:"*";inherits:false}
+@property --cx-source-content{syntax:"*";inherits:false;initial-value:""}

@@ -1,0 +1,24 @@
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Local private mirror config (never commit)
+.env.mirror
+
+# Dependencies & build artifacts
+node_modules/
+dist/
+site/dist/
+*.tgz
+*.tgz.json
+*.tsbuildinfo
+*.log
+workbench/parity/consolidation/
+workbench/parity/steady-ui-usage/
+workbench/parity/studio-quality/
+workbench/parity/studio-catalog/
+workbench/parity/steady-templates/

@@ -1,0 +1,101 @@
+@import './badge-variants.css';
+@import '../generated/feedback-styles.generated.css';
+
+.cx-badge,.cx-feedback { --cx-tone: var(--cx-ink); --cx-tint: var(--cx-hover); --cx-feedback-border: var(--cx-border); }
+.cx-theme [data-tone=success] { --cx-tone: var(--cx-good); --cx-tint: color-mix(in oklab, var(--cx-good) 15%, transparent); --cx-feedback-border: var(--cx-good); }
+.cx-theme [data-tone=warning] { --cx-tone: var(--cx-warning); --cx-tint: color-mix(in oklab, #fb6a22 16%, transparent); --cx-feedback-border: color-mix(in oklab, var(--cx-warning) 15%, transparent); }
+.cx-theme [data-tone=danger] { --cx-tone: var(--cx-danger); --cx-tint: color-mix(in oklab, #fa423e 16%, transparent); --cx-feedback-border: color-mix(in oklab, var(--cx-danger) 15%, transparent); }
+.cx-session-indicator[data-status=unread] { display: inline-flex; }
+.cx-session-dot { display: block; }
+.cx-session-spinner { --cx-icon-animation-duration: 2s; --cx-icon-animation-timing: steps(60,end); display: inline-flex; width: fit-content; height: fit-content; align-items: center; justify-content: center; line-height: 1; contain: layout paint style; animation: cx-spin var(--cx-icon-animation-duration) var(--cx-icon-animation-timing) infinite; }
+.cx-spinner { --cx-icon-animation-duration: 2s; --cx-icon-animation-timing: steps(60,end); display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; color: var(--cx-ink); line-height: 1; contain: layout paint style; animation: cx-spin var(--cx-icon-animation-duration) var(--cx-icon-animation-timing) infinite; }
+.cx-spinner svg { display: block; width: 100%; height: 100%; }
+@keyframes cx-spin { to { transform: rotate(360deg); } }
+.cx-skeleton { display: grid; gap: 7px; padding: 4px 0; }
+.cx-skeleton-bar { display: block; width: 100%; min-height: 0; height: 10px; border-radius: var(--radius-sm); background-color: var(--color-background-secondary-soft-alpha); }
+.cx-skeleton span:nth-child(even) { width: 74%; }
+@media(prefers-reduced-motion:no-preference) {
+  .cx-skeleton-bar[data-animate][data-animation=shimmer] { background-image: linear-gradient(to right,transparent,var(--color-background-secondary-soft-alpha-hover),transparent); background-repeat: no-repeat; background-size: 50% 100%; animation: 2s ease-in-out infinite cx-shimmer; }
+  .cx-skeleton-bar[data-animate][data-animation=pulse] { animation: 1.5s ease-in-out infinite cx-pulse; }
+}
+@keyframes cx-shimmer { 0% { background-position: -100% 0; } 70%,to { background-position: 250% 0; } }
+@keyframes cx-pulse { 0%,to { opacity: 1; } 50% { opacity: .5; } }
+.cx-empty-state > svg, .cx-empty-icon svg { width: 18px; height: 18px; color: var(--cx-secondary); }
+.cx-theme .cx-empty-state { min-height: 200px; gap: 12px; padding: 24px 16px; border-radius: 14px; }
+.cx-empty-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--cx-border); background: var(--cx-file-selected); color: var(--cx-secondary); }
+.cx-theme .cx-empty-copy { display: grid; gap: 4px; text-align: center; }
+.cx-empty-title { font-size: var(--cx-body-size, 14px); font-weight: var(--cx-weight-semibold, 600); color: var(--cx-ink); line-height: 1.4; }
+.cx-empty-description { font-size: var(--cx-small-size, 13px); color: var(--cx-secondary); line-height: 1.5; }
+
+/* Refined InlineAlert typography & softer semantic framing */
+.cx-theme .cx-feedback { border-radius: 12px; padding: 12px 14px; }
+.cx-theme .cx-feedback:not([data-content-alignment=center]) .cx-alert-row { gap: 10px; }
+.cx-theme .cx-feedback[data-variant=default][data-level=info]:not([data-rich-colors]) {
+  border-color: color-mix(in oklab, var(--color-text-info, var(--cx-accent)) 24%, transparent);
+  background-color: color-mix(in oklab, var(--color-text-info, var(--cx-accent)) 6%, var(--cx-card-surface, var(--cx-surface)));
+}
+.cx-theme .cx-feedback[data-variant=default][data-level=info]:not([data-rich-colors]) .cx-alert-leading {
+  color: var(--color-text-info, var(--cx-accent));
+}
+.cx-theme .cx-feedback[data-variant=default][data-alert-tone=neutral]:not([data-rich-colors]) {
+  border-color: var(--cx-border);
+  background-color: color-mix(in oklab, var(--cx-ink) 3.5%, var(--cx-card-surface, var(--cx-surface)));
+}
+.cx-theme .cx-feedback[data-variant=default][data-alert-tone=neutral]:not([data-rich-colors]) .cx-alert-leading {
+  color: var(--cx-secondary);
+}
+.cx-theme .cx-feedback[data-variant=default][data-level=danger] {
+  border-color: color-mix(in oklab, var(--cx-danger) 26%, transparent);
+  background: color-mix(in oklab, var(--cx-danger) 6%, var(--cx-card-surface, var(--cx-surface)));
+}
+.cx-theme .cx-feedback[data-variant=default][data-level=danger] .cx-alert-leading { color: var(--cx-danger); }
+.cx-theme .cx-feedback[data-variant=default][data-level=warning] {
+  border-color: color-mix(in oklab, var(--cx-warning) 28%, transparent);
+  background: color-mix(in oklab, var(--cx-warning) 7%, var(--cx-card-surface, var(--cx-surface)));
+}
+.cx-theme .cx-feedback[data-variant=default][data-level=warning] .cx-alert-leading { color: var(--cx-warning); }
+.cx-theme .cx-feedback[data-variant=default][data-level=success] {
+  border-color: color-mix(in oklab, var(--cx-good) 26%, transparent);
+  background: color-mix(in oklab, var(--cx-good) 6%, var(--cx-card-surface, var(--cx-surface)));
+}
+.cx-theme .cx-feedback[data-variant=default][data-level=success] .cx-alert-leading { color: var(--cx-good); }
+.cx-theme .cx-feedback .cx-alert-leading { margin-top: 1px; }
+.cx-theme .cx-feedback .cx-alert-leading svg { width: 16px; height: 16px; }
+.cx-theme .cx-feedback .cx-alert-title { font-size: var(--cx-body-size, 14px); font-weight: var(--cx-weight-semibold, 600); color: var(--cx-ink); line-height: 1.4; margin-bottom: 2px; }
+.cx-theme .cx-feedback .cx-alert-content { font-size: var(--cx-small-size, 13px); color: var(--cx-secondary); line-height: 1.5; }
+
+/* Distinct elevated floating Toast card */
+.cx-theme .cx-feedback.cx-toast[data-variant][data-level],
+.cx-theme .cx-feedback.cx-toast[data-variant][data-level][data-rich-colors] {
+  padding: 9px 10px 9px 12px;
+  border-radius: 12px;
+  border-color: var(--cx-border);
+  background: var(--app-color-background-elevated-primary-opaque, var(--cx-card-surface));
+  box-shadow: var(--cx-menu-shadow);
+  color: var(--cx-ink);
+}
+.cx-theme .cx-feedback.cx-toast .cx-alert-row { gap: 10px; }
+.cx-theme .cx-feedback.cx-toast .cx-alert-leading {
+  display: grid; place-items: center; width: 22px; height: 22px; margin-top: 0; border-radius: 999px;
+  background: color-mix(in oklab, var(--cx-good) 15%, transparent); color: var(--cx-good);
+}
+.cx-theme .cx-feedback.cx-toast .cx-alert-leading svg { width: 13px; height: 13px; stroke-width: 2.4; }
+.cx-theme .cx-feedback.cx-toast .cx-alert-content,
+.cx-theme .cx-feedback.cx-toast .cx-alert-string { font-size: var(--cx-small-size, 13px); font-weight: var(--cx-weight-medium, 500); color: var(--cx-ink); }
+.cx-theme .cx-feedback.cx-toast .cx-alert-remove {
+  display: grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; color: var(--cx-secondary);
+}
+.cx-theme .cx-feedback.cx-toast .cx-alert-remove:hover { background: var(--cx-hover); color: var(--cx-ink); }
+
+.cx-alert-remove > svg { display: block; width: 14px; height: 14px; }
+.cx-theme .cx-alert-remove { border: 0 solid; }
+@media(prefers-reduced-motion: reduce) { .cx-spinner,.cx-skeleton span,.cx-session-spinner { animation: none; } }
+.cx-theme .cx-divider[data-labeled] { display: flex; align-items: center; gap: 8px; margin-block: 6px; border: 0; color: var(--cx-secondary); font-size: var(--cx-caption-size); }
+.cx-divider[data-labeled]::before, .cx-divider[data-labeled]::after { content: ''; flex: 1; border-block-start: 1px solid var(--cx-border); }
+.cx-divider[data-label-position=start]::before, .cx-divider[data-label-position=end]::after { flex: 0 0 8px; }
+.cx-divider[data-labeled][data-orientation=vertical] { flex-direction: column; align-self: stretch; margin-block: 0; }
+.cx-divider[data-labeled][data-orientation=vertical]::before, .cx-divider[data-labeled][data-orientation=vertical]::after { border-block-start: 0; border-inline-start: 1px solid var(--cx-border); }
+
+.cx-theme .cx-badge[data-variant='success'] {
+  color: light-dark(color-mix(in srgb, var(--color-text-success-soft-alpha) 80%, var(--cx-ink)), var(--color-text-success-soft-alpha));
+}

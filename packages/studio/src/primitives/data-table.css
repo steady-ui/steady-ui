@@ -1,0 +1,43 @@
+.cx-data-table { min-width: 0; width: 100%; color: var(--cx-ink); font-size: var(--cx-small-size, 13px); }
+.cx-data-table-bar { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-bottom: 6px; }
+.cx-data-table-caption { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--cx-weight-medium, 500); }
+.cx-data-table-toolbar { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; max-width: 100%; margin-inline-end: auto; }
+.cx-data-table-toolbar .cx-search { width: 196px; max-width: 100%; flex: 0 1 196px; }
+.cx-data-table-count { font-variant-numeric: tabular-nums; color: var(--cx-secondary); white-space: nowrap; }
+.cx-data-table-bar:not(:has(.cx-data-table-toolbar)) .cx-data-table-count { margin-inline-end: auto; }
+.cx-data-table-bar > button { flex: none; }
+.cx-card[data-padding='none'] > .cx-card-body > .cx-data-table > .cx-data-table-bar { padding: 6px 18px; margin-bottom: 0; border-bottom: 1px solid var(--cx-border); }
+.cx-theme .cx-source-popover:has(> .cx-data-table-columns) { padding: 12px; background: var(--cx-elevated); }
+.cx-source-popover:has(> .cx-data-table-columns) > h3 { margin: 0 0 6px 3px; font-size: var(--cx-small-size, 13px); font-weight: var(--cx-weight-medium, 500); }
+.cx-data-table-columns { max-block-size: min(48dvh, 340px); overflow: auto; padding-inline: 4px; padding-bottom: 6px; border-bottom: 1px solid var(--cx-border); margin-bottom: 6px; }
+.cx-data-table-columns > div { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; min-height: 34px; align-items: center; }
+.cx-data-table-columns .cx-checkbox-label { overflow-wrap: anywhere; }
+.cx-data-table .cx-table { overflow-anchor: none; isolation: isolate; }
+.cx-data-table .cx-table table { table-layout: fixed; }
+.cx-data-table .cx-table thead th, .cx-data-table .cx-table-sort { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.cx-data-table .cx-table-sort { max-width: 100%; }
+.cx-data-table .cx-table tbody :is(th, td) { padding-block: 0; }
+.cx-data-table .cx-table .cx-table-spacer > td { padding: 0; border: none; line-height: 0; }
+.cx-table-cell { height: var(--cx-row-height); line-height: var(--cx-row-height); overflow: hidden; white-space: nowrap; }
+.cx-table-cell[data-truncate=true] { text-overflow: ellipsis; }
+.cx-table-cell > * { vertical-align: middle; line-height: normal; }
+.cx-data-table[data-frozen] .cx-table tr > th:first-child { position: sticky; inset-inline-start: 0; z-index: 1; background: var(--cx-card-surface); border-inline-end: 1px solid var(--cx-border); }
+.cx-data-table[data-frozen] .cx-table thead tr > th:first-child { z-index: calc(var(--cx-z-sticky, 20) + 1); }
+.cx-data-table[data-frozen] .cx-table tbody tr:hover > th { background: var(--cx-card-surface); background-image: linear-gradient(var(--cx-hover), var(--cx-hover)); }
+.cx-data-table[data-frozen] .cx-table tbody tr[data-selected] > th { background: color-mix(in oklab, var(--cx-accent) 8%, var(--cx-card-surface)); }
+.cx-data-table-footer { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; justify-content: space-between; border-top: 1px solid var(--cx-border); padding: 8px 12px; }
+.cx-data-table[data-frozen] .cx-table[data-multi-select] tr > .cx-table-selection,
+.cx-data-table[data-frozen] .cx-table[data-multi-select] tr > .cx-table-selection + th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background-color: var(--cx-card-surface);
+}
+.cx-data-table[data-frozen] .cx-table[data-multi-select] tr > .cx-table-selection + th {
+  inset-inline-start: var(--cx-table-selection-width);
+  border-inline-end: 1px solid var(--cx-border);
+}
+.cx-data-table[data-frozen] .cx-table[data-multi-select] thead tr > .cx-table-selection,
+.cx-data-table[data-frozen] .cx-table[data-multi-select] thead tr > .cx-table-selection + th { z-index: calc(var(--cx-z-sticky, 20) + 1); }
+.cx-data-table[data-frozen] .cx-table[data-multi-select] tbody tr:hover > .cx-table-selection { background-image: linear-gradient(var(--cx-hover), var(--cx-hover)); }
+.cx-data-table[data-frozen] .cx-table[data-multi-select] tbody tr[data-selected] > :is(.cx-table-selection, th) { background-color: color-mix(in oklab, var(--cx-accent) 8%, var(--cx-card-surface)); }

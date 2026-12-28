@@ -1,0 +1,8 @@
+.cx-scroll-area { min-width: 0; min-height: 0; overflow: auto; }
+.cx-scroll-area[data-axis="x"] { overflow-y: hidden; }
+.cx-scroll-area[data-axis="y"] { overflow-x: hidden; }
+.cx-scroll-area[data-stable-gutter]:not([data-axis="x"]) { scrollbar-gutter: stable; }
+.cx-scroll-area-content { display: flow-root; }
+.cx-scroll-area[data-axis="both"] > .cx-scroll-area-content { width: fit-content; min-width: 100%; }
+.cx-scroll-area[data-axis="x"] > .cx-scroll-area-content { width: max-content; min-width: 100%; }
+.cx-scroll-area:focus-visible { outline: 1px solid var(--cx-ring, Highlight); outline-offset: -1px; }

@@ -1,0 +1,161 @@
+.cx-date-time-field {
+  width: 252px;
+  max-width: 100%;
+  min-width: 0;
+  color: var(--cx-ink);
+  font-size: var(--cx-small-size, 13px);
+}
+
+.cx-date-time-field > label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: var(--cx-weight-medium, 500);
+}
+
+.cx-date-time-field small {
+  display: block;
+  margin-top: 5px;
+  color: var(--cx-secondary);
+  font-size: var(--text-xs, 12px);
+}
+
+.cx-date-time-field small[data-error] { color: var(--cx-danger); }
+
+.cx-date-time-control {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  height: 36px;
+  padding: 0 4px;
+  border: 1px solid var(--cx-border);
+  border-radius: 8px;
+  background: var(--cx-card-surface);
+  font-variant-numeric: tabular-nums;
+}
+
+.cx-date-time-control:hover:has(:is(input, button):enabled) { border-color: var(--cx-border-strong); }
+.cx-date-time-control:has([aria-invalid="true"]) { border-color: var(--cx-danger); }
+.cx-date-time-control:has(:focus-visible) {
+  border-color: var(--cx-ring);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--cx-ring) 18%, transparent);
+}
+
+.cx-date-time-control :is(input, button),
+.cx-date-time-popover :is(.cx-date-time-icon, .cx-period-grid button, .cx-date-time-actions button) {
+  box-sizing: border-box;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: inherit;
+}
+
+.cx-date-time-control input { outline: none; }
+.cx-date-time-control input::placeholder,
+.cx-date-time-trigger [data-placeholder] { color: var(--cx-secondary); }
+
+.cx-date-time-text,
+.cx-date-time-trigger {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 6px;
+}
+
+.cx-date-time-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  text-align: start;
+  cursor: pointer;
+}
+
+.cx-date-time-trigger span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cx-date-time-trigger .cx-icon-glyph { flex: none; color: var(--cx-secondary); }
+.cx-date-time-control :is(input, button):disabled { opacity: .45; cursor: default; }
+
+.cx-date-time-control .cx-date-time-icon,
+.cx-date-time-popover .cx-date-time-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 6px;
+  color: var(--cx-secondary);
+  cursor: pointer;
+}
+
+.cx-date-time-control button:focus-visible,
+.cx-date-time-popover :focus-visible {
+  outline: 1px solid var(--cx-ring);
+  outline-offset: -1px;
+}
+.cx-date-time-control .cx-date-time-trigger:focus-visible { outline: none; }
+.cx-date-time-icon:enabled:hover,
+.cx-date-time-popover .cx-period-grid button:enabled:hover,
+.cx-date-time-popover .cx-date-time-actions button:enabled:hover { background: var(--cx-hover); color: var(--cx-ink); }
+.cx-date-time-popover button:disabled { opacity: .45; cursor: default; }
+
+.cx-date-time-popover {
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100vw - 16px);
+  max-height: var(--radix-popover-content-available-height);
+  overflow: auto;
+  z-index: 215;
+  border: 1px solid var(--cx-border);
+  border-radius: 12px;
+  color: var(--cx-ink);
+  background: var(--cx-elevated);
+  box-shadow: var(--cx-menu-shadow);
+  font-size: var(--cx-small-size, 13px);
+  font-variant-numeric: tabular-nums;
+}
+
+.cx-date-time-popover .cx-calendar-day[data-is-selected] { border-radius: 8px; }
+.cx-date-time-popover .cx-calendar-day[data-is-selected] .cx-calendar-day-button {
+  background: var(--cx-hover);
+  box-shadow: inset 0 0 0 1px var(--cx-border-strong);
+  color: var(--cx-ink);
+}
+.cx-date-time-popover [data-is-selected] .cx-calendar-today { background: currentColor; }
+.cx-date-time-empty { margin: 0; padding: 12px; color: var(--cx-secondary); }
+
+.cx-period-picker { box-sizing: border-box; width: min(232px, calc(100vw - 18px)); padding: 10px; }
+.cx-period-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; font-weight: var(--cx-weight-medium, 500); }
+.cx-period-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; }
+.cx-date-time-popover .cx-period-grid button { min-width: 0; height: 32px; padding: 0; border-radius: 8px; cursor: pointer; }
+.cx-period-grid button[data-adjacent] { color: var(--cx-secondary); }
+.cx-date-time-popover .cx-period-grid [aria-pressed="true"] {
+  background: var(--cx-hover);
+  box-shadow: inset 0 0 0 1px var(--cx-border-strong);
+  font-weight: var(--cx-weight-medium, 500);
+}
+
+.cx-time-segments { display: flex; flex: 1; align-items: center; min-width: 0; padding: 0 4px; }
+.cx-time-segment { display: inline-flex; align-items: center; color: var(--cx-secondary); }
+.cx-time-segment input { width: 2.7ch; height: 26px; padding: 0; border-radius: 4px; color: var(--cx-ink); text-align: center; }
+.cx-time-segment input:focus-visible { background: var(--cx-hover); }
+
+.cx-date-time-footer { padding: 10px 12px 12px; border-top: 1px solid var(--cx-border); }
+.cx-date-time-footer .cx-date-time-field { width: 100%; }
+.cx-date-time-actions { display: flex; justify-content: flex-end; gap: 6px; margin-top: 10px; }
+.cx-date-time-popover .cx-date-time-actions button { min-height: 28px; padding: 0 10px; border-radius: 6px; cursor: pointer; }
+.cx-date-time-popover .cx-date-time-actions button[data-primary] { background: var(--cx-ink); color: var(--cx-elevated); }
+.cx-date-time-popover .cx-date-time-actions button[data-primary]:enabled:hover { opacity: .85; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-date-time-popover .cx-calendar-container,
+  .cx-date-time-popover .cx-calendar-range { transition: none !important; }
+}
+
+@media (forced-colors: active) {
+  .cx-date-time-control:has(:focus-visible) { outline: 2px solid Highlight; }
+  .cx-date-time-popover :is(.cx-period-grid [aria-pressed="true"], [data-is-selected] .cx-calendar-day-button) { outline: 1px solid Highlight; }
+  .cx-date-time-popover .cx-date-time-actions button[data-primary] { border: 1px solid ButtonText; }
+}

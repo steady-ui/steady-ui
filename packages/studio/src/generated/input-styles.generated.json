@@ -1,0 +1,38 @@
+{
+  "base": "min-w-0 border text-default outline-none placeholder:text-tertiary aria-invalid:border-text-danger aria-invalid:ring-2 aria-invalid:ring-text-danger/20 disabled:cursor-not-allowed disabled:text-secondary",
+  "forcedFocus": "forced-colors:focus:bg-[Highlight] forced-colors:focus:text-[HighlightText] forced-colors:focus:forced-color-adjust-none forced-colors:focus:placeholder:text-[HighlightText]",
+  "ghostFocus": "border-transparent enabled:hover:bg-secondary-ghost-hover focus:bg-secondary-ghost-hover",
+  "variants": {
+    "amount": "h-10 rounded-lg bg-surface px-3 text-sm font-normal tabular-nums",
+    "auth": "h-14 rounded-full bg-transparent px-5 text-base focus:ring-1 focus:ring-ring",
+    "code": "h-9 rounded-md bg-primary-soft px-2.5 font-mono text-sm",
+    "compact": "h-7 rounded-md bg-primary-soft px-2 text-sm",
+    "plain": "h-7 rounded-md border-transparent bg-transparent p-0 text-sm",
+    "default": "h-9 rounded-md bg-primary-soft px-2.5 text-sm",
+    "field": "h-8 rounded-lg bg-primary-soft px-2 text-sm focus-within:bg-secondary-ghost-hover forced-colors:focus-within:outline-2 forced-colors:focus-within:outline-solid",
+    "form": "h-12 rounded-2xl border-default bg-transparent px-5 text-form-body font-normal",
+    "onboarding": "h-10 rounded-lg border-default bg-transparent px-3 text-sm font-normal",
+    "outlined": "h-9.5 rounded-lg border-default bg-surface px-3 py-2 text-sm leading-5",
+    "grouped": "h-10 rounded-[inherit] border-transparent bg-transparent px-3 text-sm",
+    "ghost": "h-token-button-composer rounded-md bg-transparent px-2 text-sm",
+    "heading": "h-9 rounded-sm bg-surface px-2 text-lg font-medium",
+    "display": "heading-3xl h-14 rounded-sm border-transparent bg-transparent px-2 text-center font-semibold focus:ring-1 focus:ring-ring",
+    "displayName": "h-11 rounded-sm border-transparent bg-transparent px-2 text-center text-3xl leading-11 font-normal forced-colors:focus:outline-2 forced-colors:focus:outline-solid",
+    "settings": "rounded-2xl border-default bg-transparent px-4 py-2 text-base",
+    "inline": "h-11 rounded-xl bg-surface px-3 py-2 text-heading-lg leading-7 font-medium",
+    "rounded": "h-12 rounded-2xl bg-surface px-4 text-base dark:bg-surface-secondary/92",
+    "segmented": "h-10 overflow-hidden rounded-xl bg-primary-soft text-sm",
+    "search": "h-11.5 rounded-none border-x-0 border-t-0 bg-transparent px-4 pb-1.5 text-lg",
+    "searchFilter": "h-7 rounded-md bg-transparent px-2 text-sm",
+    "tags": "max-h-40 overflow-y-auto bg-primary-soft text-sm",
+    "transparent": "h-token-button-composer rounded-md border-transparent bg-transparent px-2 text-sm focus:ring-1 focus:ring-ring"
+  },
+  "source": {
+    "file": "webview/assets/async/956370.aff5cce818.js",
+    "fileSha256": "84c3881d294dc4ac2892d9a58f7f60bed97cb061bde375a4fe2f1a768ea22379",
+    "start": 862663,
+    "end": 875214,
+    "offsetUnit": "utf16-code-units",
+    "sha256": "d3025443270976fe3945042283305d45805e4460b7d240e54664c76562f71903"
+  }
+}

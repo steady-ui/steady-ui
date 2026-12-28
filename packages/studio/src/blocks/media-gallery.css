@@ -1,0 +1,198 @@
+.cx-theme .cx-media-gallery {
+  display: grid;
+  gap: 10px;
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--cx-border);
+  border-radius: 12px;
+  background: var(--cx-card-surface);
+}
+
+.cx-theme .cx-media-gallery-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cx-theme .cx-media-gallery-title {
+  font-size: var(--cx-body-size, 14px);
+  font-weight: var(--cx-weight-semibold, 600);
+  color: var(--cx-ink);
+}
+
+.cx-theme .cx-media-gallery-count {
+  font-size: var(--cx-caption-size, 12px);
+  color: var(--cx-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.cx-theme .cx-media-gallery-figure {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  min-inline-size: 0;
+}
+
+.cx-theme .cx-media-gallery-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--cx-border);
+  border-radius: 10px;
+  background: var(--cx-workspace-surface);
+  min-block-size: 200px;
+}
+
+.cx-theme .cx-media-gallery-nav {
+  flex: none;
+}
+
+.cx-theme .cx-media-gallery-image-btn,
+.cx-theme .cx-media-gallery-image-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-inline-size: 0;
+  max-block-size: 340px;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.cx-theme .cx-media-gallery-image-btn {
+  cursor: zoom-in;
+}
+
+.cx-theme .cx-media-gallery-image-btn:focus-visible {
+  outline: 2px solid var(--cx-ring);
+  outline-offset: 2px;
+}
+
+.cx-theme .cx-media-gallery-image-btn img,
+.cx-theme .cx-media-gallery-image-wrap img {
+  max-inline-size: 100%;
+  max-block-size: 320px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.cx-theme .cx-media-gallery-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-inline-size: 0;
+}
+
+.cx-theme .cx-media-gallery-caption-text {
+  display: grid;
+  gap: 2px;
+  min-inline-size: 0;
+  flex: 1;
+}
+
+.cx-theme .cx-media-gallery-caption-text strong {
+  color: var(--cx-ink);
+  font-size: var(--cx-small-size, 13px);
+  font-weight: var(--cx-weight-medium, 500);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cx-theme .cx-media-gallery-caption-text small {
+  color: var(--cx-tertiary);
+  font-size: var(--cx-caption-size, 12px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cx-theme .cx-media-gallery-caption-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.cx-theme .cx-media-gallery-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 28px;
+  block-size: 28px;
+  border: 1px solid var(--cx-border);
+  border-radius: var(--cx-control-radius, 8px);
+  color: var(--cx-secondary);
+  text-decoration: none;
+}
+
+.cx-theme .cx-media-gallery-download:hover {
+  background: var(--cx-hover);
+  color: var(--cx-ink);
+}
+
+.cx-theme .cx-media-gallery-download:focus-visible {
+  outline: 2px solid var(--cx-ring);
+  outline-offset: 2px;
+}
+
+.cx-theme .cx-media-gallery-thumbs {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 2px 0;
+  overflow-x: auto;
+}
+
+.cx-theme .cx-media-gallery-thumb {
+  display: block;
+  inline-size: 64px;
+  block-size: 46px;
+  padding: 0;
+  border: 1px solid var(--cx-border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--cx-workspace-surface);
+  cursor: pointer;
+  opacity: 0.72;
+  transition: opacity 140ms ease, border-color 140ms ease;
+}
+
+.cx-theme .cx-media-gallery-thumb:hover {
+  opacity: 0.95;
+}
+
+.cx-theme .cx-media-gallery-thumb[data-active] {
+  opacity: 1;
+  border-color: var(--cx-ink);
+  box-shadow: 0 0 0 1px var(--cx-ink);
+}
+
+.cx-theme .cx-media-gallery-thumb:focus-visible {
+  outline: 2px solid var(--cx-ring);
+  outline-offset: 2px;
+}
+
+.cx-theme .cx-media-gallery-thumb img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.cx-theme .cx-media-gallery-empty {
+  padding: 16px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-theme .cx-media-gallery-thumb {
+    transition: none;
+  }
+}

@@ -1,0 +1,73 @@
+import { defineLocale } from './tokens/locale-pack'
+import type { SteadyMessages } from './tokens/control-messages'
+
+export { defineLocale, zhCN, enUS } from './tokens/locale-pack'
+export type { SteadyLocalePack, SteadyLocalePack as LocalePack } from './tokens/locale-pack'
+export type { SteadyMessages, SteadyMessages as Messages } from './tokens/control-messages'
+
+// This dictionary lives outside the default entry. Keep every control message
+// present even when the English fallback would otherwise mask a missing key.
+export const jaJP = /* @__PURE__ */ defineLocale({
+  locale: 'ja-JP',
+  fallback: 'en-US',
+  messages: {
+    close: '閉じる', cancel: 'キャンセル', save: '保存', reset: 'リセット', remove: '削除', add: '追加', edit: '編集',
+    retry: '再試行', empty: 'データがありません', loading: '読み込み中', failed: '読み込みに失敗しました', required: '必須項目です',
+    submitError: '送信できませんでした。もう一度お試しください', discard: '保存していない変更を破棄しますか？',
+    choose: '選択してください', search: '検索', searchPlaceholder: 'キーワードを入力…', clear: '検索をクリア',
+    previous: '戻る', next: '次へ', finish: '完了', name: 'ビュー名', views: '保存済みのビュー',
+    all: 'すべてに一致', any: 'いずれかに一致', rule: '条件を追加', group: '条件グループを追加', field: '項目', operator: '演算子',
+    value: '値', eq: '等しい', ne: '等しくない', contains: '含む', gt: 'より大きい', lt: 'より小さい', logic: '条件の組み合わせ',
+    apply: '適用', duplicate: '同じ名前が存在します', overwrite: 'ビューを更新', filters: '絞り込み条件',
+    noRecords: 'レコードがありません', selectRecord: '{name} を選択', selectPage: 'このページの全行を選択',
+    rowCount: '{count} 行', rowCountOne: '{count} 行', columnSettings: '列の表示と順序', manageColumns: '列を管理',
+    moveUp: '{name} を上へ移動', moveDown: '{name} を下へ移動', resetColumns: '列をリセット',
+    selected: '選択済み', bulkActions: '一括操作', clearSelection: '選択を解除', pagination: 'ページ移動',
+    previousPage: '前のページ', nextPage: '次のページ', pageNumber: '{page} ページ目',
+    gridEmpty: '一致するレコードがありません', sum: '合計', average: '平均', count: '件数',
+    updatedField: '{name} を更新しました', validationFailed: '入力内容を確認してください',
+    undone: '元に戻しました', redone: 'やり直しました', deletedRows: '{count} 行を削除しました',
+    copiedSelection: '選択範囲をコピーしました', copiedCells: '選択したセルをコピーしました',
+    pasteReadOnly: '{cell} の列「{name}」は読み取り専用です', pasteError: '{cell} への貼り付けを中止しました。{reason}',
+    invalidValue: '無効な値です', pastedCells: '{count} 個のセルを更新しました',
+    exportedRows: '{file} に {count} 行を書き出しました', clearedCells: '{count} 個のテキストセルをクリアしました',
+    checkedRows: '{count} 行を選択しました', copy: 'コピー', exportCsv: 'CSV を書き出す', deleteSelected: '選択項目を削除',
+    deselect: '選択解除', searchTable: '表を検索', searchCells: 'セルを検索…', filterColumns: '列を絞り込む',
+    filter: '絞り込み', resetFilters: '絞り込みをリセット', columnVisibility: '表示する列', columns: '列',
+    showAllColumns: 'すべての列を表示', compactRows: '狭い行間', standardRows: '標準の行間',
+    undo: '元に戻す', redo: 'やり直す', copySelection: '選択範囲をコピー', selectFiltered: '絞り込んだ行をすべて選択',
+    resizeColumn: '{name} 列の幅を変更', selectRow: '{index} 行目を選択', editCell: '{name} を編集',
+    summary: '統計', totalRows: '行数 {count}', selectedCells: '選択したセル {count} 個', selectionSum: '合計',
+    increase: '増やす', decrease: '減らす', lowerBound: '{name} の最小値', upperBound: '{name} の最大値',
+    noOptions: '一致する選択肢がありません', searchOptions: '選択肢を検索', expandOptions: '{name} の選択肢を表示',
+    commandPalette: 'コマンドパレット', commandPlaceholder: 'ファイル、チャット、コマンドを検索…',
+    searchCommands: 'コマンドを検索', matches: '検索結果', noMatches: '一致する項目がありません', searchScope: '検索範囲', allItems: 'すべて',
+    fileList: 'アップロード一覧', uploadFile: '{name} をアップロード', uploadFailed: 'アップロードに失敗しました',
+    retryUpload: '{name} のアップロードを再試行', removeAttachment: '添付ファイル {name} を削除',
+    unsupportedType: 'このファイル形式には対応していません', oversizedFile: 'ファイルサイズの上限を超えています',
+    tooManyFiles: 'ファイルは一つずつ選択してください', dropFiles: 'ファイルをドロップするかクリックして選択',
+    invalidNumber: '有効な数値を入力してください', numberMin: '{value} 以上にしてください', numberMax: '{value} 以下にしてください',
+    invalidOption: '利用可能な選択肢を選んでください', date: '日付', invalidDate: '有効な日付を入力してください（YYYY-MM-DD）',
+    dateMin: '{value} 以降の日付を指定してください', dateMax: '{value} 以前の日付を指定してください',
+    calendarFor: '{name} のカレンダー', clearField: '{name} をクリア', openCalendarFor: '{name} のカレンダーを開く',
+    noDates: '選択できる日付がありません', dateRange: '期間', rangeIncomplete: '開始日と終了日を入力してください',
+    invalidRange: '両方の日付を YYYY-MM-DD 形式で指定してください', rangeOrder: '終了日は開始日以降にしてください',
+    rangeMin: '開始日は {value} 以降にしてください', rangeMax: '終了日は {value} 以前にしてください',
+    startDate: '開始日', endDate: '終了日', clearRange: '期間をクリア', openCalendar: 'カレンダーを開く',
+    previousMonth: '前月', nextMonth: '翌月', dateTime: '日時', time: '時刻', hour: '時', minute: '分', second: '秒',
+    invalidTime: '有効な時刻を入力してください（{format}）', noTime: '選択できる時刻がありません',
+    timeMin: '{value} 以降の時刻を指定してください', timeMax: '{value} 以前の時刻を指定してください',
+    minusMinute: '1 分戻す', plusMinute: '1 分進める', clearValue: 'クリア', confirm: '確定',
+    chooseFiles: 'ファイルを選択', clearFiles: 'ファイルをクリア',
+    month: '月', year: '年', quarter: '四半期', week: '週', weekShort: '週',
+    noMonths: '選択できる月がありません', noYears: '選択できる年がありません',
+    noQuarters: '選択できる四半期がありません', noWeeks: '選択できる週がありません',
+    yearHeading: '{year}年', quarterRange: '{first}～{last}', weekRange: '{week}、{start}～{end}',
+    previousYear: '前年', nextYear: '翌年', previousDecade: '前の 10 年', nextDecade: '次の 10 年',
+    showPassword: 'パスワードを表示', hidePassword: 'パスワードを隠す', copied: 'コピーしました', loadingResults: '結果を読み込み中',
+  } satisfies Required<SteadyMessages>,
+  labels: {
+    'Calendar heatmap': 'カレンダーヒートマップ', 'Daily goals': '毎日の目標', 'Task description': 'タスクの説明',
+    'Complete task': 'タスクを完了', 'Close dialog': 'ダイアログを閉じる', 'Chat navigation': 'チャットのナビゲーション',
+  },
+})

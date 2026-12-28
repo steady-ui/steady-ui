@@ -1,0 +1,98 @@
+/* AWNZ labels, row layouts and controls; copied source declarations. */
+.cx-theme :where(.cx-setting-row[data-variant]):nth-child(n){container:settings-row/inline-size}
+.cx-theme :where(.cx-setting-row[data-variant=stacked]):nth-child(n){display:flex}
+.cx-theme :where(.cx-setting-row[data-variant=nested]):nth-child(n){display:flex}
+.cx-theme :where(.cx-setting-row[data-layout=default]:is([data-variant=default],[data-variant=featured],[data-variant=recommendation])):nth-child(n){display:flex}
+.cx-theme :where(.cx-setting-row[data-variant] > .cx-setting-label):nth-child(n){display:flex}
+.cx-theme :where(.cx-setting-label-icon):nth-child(n){display:flex}
+.cx-theme :where(.cx-setting-label-copy):nth-child(n){display:flex}
+.cx-theme :where(.cx-setting-row[data-variant=nested] > .cx-setting-control):nth-child(n){display:flex}
+.cx-theme :where(.cx-setting-row[data-layout=split][data-variant=default] > .cx-setting-control):nth-child(n){display:flex}
+.cx-theme :where(.cx-setting-row[data-layout=default]:is([data-variant=default],[data-variant=featured],[data-variant=recommendation]) > .cx-setting-control):nth-child(n){display:flex}
+.cx-theme :where(.cx-setting-row[data-layout=split][data-variant=default]):nth-child(n){display:grid}
+.cx-theme :where(.cx-setting-row[data-variant=nested]):nth-child(n){min-height:calc(var(--spacing) * 10)}
+.cx-theme :where(.cx-setting-row[data-layout=default][data-variant=featured][data-size=compact]):nth-child(n){min-height:calc(var(--spacing) * 11)}
+.cx-theme :where(.cx-setting-row[data-variant=stacked] > .cx-setting-control):nth-child(n){width:100%}
+.cx-theme :where(.cx-setting-row[data-layout=split][data-variant=default][data-control-sizing=grow] > .cx-setting-control):nth-child(n){width:100%}
+.cx-theme :where(.cx-setting-row[data-layout=split][data-variant=default] > .cx-setting-control):nth-child(n){max-width:100%}
+.cx-theme :where(.cx-setting-row[data-layout=default]:is([data-variant=default],[data-variant=featured],[data-variant=recommendation]) > .cx-setting-control):nth-child(n){max-width:100%}
+.cx-theme :where(.cx-setting-row[data-variant] > .cx-setting-label):nth-child(n){min-width:0}
+.cx-theme :where(.cx-setting-title):nth-child(n){min-width:0}
+.cx-theme :where(.cx-setting-description):nth-child(n){min-width:0}
+.cx-theme :where(.cx-setting-label-copy):nth-child(n){min-width:0}
+.cx-theme :where(.cx-setting-row[data-variant=nested] > .cx-setting-control):nth-child(n){min-width:0}
+.cx-theme :where(.cx-setting-row[data-layout=split][data-variant=default] > .cx-setting-control):nth-child(n){min-width:0}
+.cx-theme :where(.cx-setting-row[data-layout=default]:is([data-variant=default],[data-variant=featured],[data-variant=recommendation])[data-control-sizing=grow] > .cx-setting-control):nth-child(n){min-width:0}
+.cx-theme :where(.cx-setting-row[data-layout=default]:is([data-variant=default],[data-variant=featured],[data-variant=recommendation])[data-control-sizing=minimum] > .cx-setting-control):nth-child(n){min-width:min(calc(var(--spacing) * 40), 40cqw)}
+.cx-theme :where(.cx-setting-row[data-label-sizing=grow] > .cx-setting-label):nth-child(n){flex:1}
+.cx-theme :where(.cx-setting-label-copy):nth-child(n){flex:1}
+.cx-theme :where(.cx-setting-row[data-variant=nested] > .cx-setting-control):nth-child(n){flex:1}
+.cx-theme :where(.cx-setting-row[data-layout=default]:is([data-variant=default],[data-variant=featured],[data-variant=recommendation])[data-control-sizing=grow] > .cx-setting-control):nth-child(n){flex:1}
+.cx-theme :where(.cx-setting-label-icon):nth-child(n){flex-shrink:0}
+.cx-theme :where(.cx-setting-row[data-layout=default]:is([data-variant=default],[data-variant=featured],[data-variant=recommendation]):not([data-control-sizing=grow]) > .cx-setting-control):nth-child(n){flex-shrink:0}
+.cx-theme :where(.cx-setting-row[data-layout=split][data-variant=default]):nth-child(n){grid-template-columns:repeat(1,minmax(0,1fr))}
+.cx-theme :where(.cx-setting-row[data-variant=stacked]):nth-child(n){flex-direction:column}
+.cx-theme :where(.cx-setting-label-copy):nth-child(n){flex-direction:column}
+.cx-theme :where(.cx-setting-row:not([data-variant=stacked])[data-vertical-alignment=center]):nth-child(n){align-items:center}
+.cx-theme :where(.cx-setting-row[data-vertical-alignment=center] > .cx-setting-label):nth-child(n){align-items:center}
+.cx-theme :where(.cx-setting-row[data-variant=nested] > .cx-setting-control):nth-child(n){align-items:center}
+.cx-theme :where(.cx-setting-row[data-layout=split][data-variant=default] > .cx-setting-control):nth-child(n){align-items:center}
+.cx-theme :where(.cx-setting-row[data-layout=default]:is([data-variant=default],[data-variant=featured],[data-variant=recommendation]) > .cx-setting-control):nth-child(n){align-items:center}
+.cx-theme :where(.cx-setting-row:not([data-variant=stacked])[data-vertical-alignment=start]):nth-child(n){align-items:flex-start}
+.cx-theme :where(.cx-setting-row[data-vertical-alignment=start] > .cx-setting-label):nth-child(n){align-items:flex-start}
+.cx-theme :where(.cx-setting-row[data-variant=stacked]):nth-child(n){align-items:stretch}
+.cx-theme :where(.cx-setting-row[data-variant=nested]):nth-child(n){justify-content:space-between}
+.cx-theme :where(.cx-setting-row[data-layout=default]:is([data-variant=default],[data-variant=featured],[data-variant=recommendation])):nth-child(n){justify-content:space-between}
+.cx-theme :where(.cx-setting-row[data-variant=nested] > .cx-setting-control):nth-child(n){justify-content:flex-end}
+.cx-theme :where(.cx-setting-row[data-layout=split][data-variant=default] > .cx-setting-control):nth-child(n){justify-content:flex-end}
+.cx-theme :where(.cx-setting-row[data-layout=default]:is([data-variant=default],[data-variant=featured],[data-variant=recommendation]) > .cx-setting-control):nth-child(n){justify-content:flex-end}
+.cx-theme :where(.cx-setting-label-copy):nth-child(n){gap:calc(var(--spacing) * .5)}
+.cx-theme :where(.cx-setting-row[data-variant=stacked]):nth-child(n){gap:var(--spacing)}
+.cx-theme :where(.cx-setting-row[data-layout=split][data-variant=default]):nth-child(n){gap:calc(var(--spacing) * 2)}
+.cx-theme :where(.cx-setting-row[data-layout=split][data-variant=default] > .cx-setting-control):nth-child(n){gap:calc(var(--spacing) * 2)}
+.cx-theme :where(.cx-setting-row[data-layout=default]:is([data-variant=default],[data-variant=featured],[data-variant=recommendation]) > .cx-setting-control):nth-child(n){gap:calc(var(--spacing) * 2)}
+.cx-theme :where(.cx-setting-row[data-variant=nested]):nth-child(n){gap:calc(var(--spacing) * 3)}
+.cx-theme :where(.cx-setting-row[data-variant] > .cx-setting-label):nth-child(n){gap:calc(var(--spacing) * 3)}
+.cx-theme :where(.cx-setting-row[data-layout=default]:is([data-variant=default],[data-variant=recommendation])[data-size=compact]):nth-child(n){gap:calc(var(--spacing) * 4)}
+.cx-theme :where(.cx-setting-row[data-layout=default][data-variant=featured]):nth-child(n){gap:calc(var(--spacing) * 6)}
+.cx-theme :where(.cx-setting-row[data-layout=default]:is([data-variant=default],[data-variant=recommendation])[data-size=default]):nth-child(n){gap:calc(var(--spacing) * 6)}
+.cx-theme :where(.cx-setting-row[data-layout=split][data-variant=default]):nth-child(n){padding-inline:0}
+.cx-theme :where(.cx-setting-row[data-inset=true]:not([data-layout=split])):nth-child(n),.cx-theme :where(.cx-setting-row[data-inset=true]:not([data-variant=default])):nth-child(n){padding-inline:calc(var(--spacing) * 4)}
+.cx-theme :where(.cx-setting-row[data-variant=nested]):nth-child(n){padding-block:calc(var(--spacing) * 2)}
+.cx-theme :where(.cx-setting-row[data-layout=default][data-variant=featured][data-size=compact]):nth-child(n){padding-block:calc(var(--spacing) * 2)}
+.cx-theme :where(.cx-setting-row[data-layout=default]:is([data-variant=default],[data-variant=recommendation])[data-size=compact]):nth-child(n){padding-block:calc(var(--spacing) * 2)}
+.cx-theme :where(.cx-setting-row[data-variant=stacked]):nth-child(n){padding-block:calc(var(--spacing) * 3)}
+.cx-theme :where(.cx-setting-row[data-layout=default]:is([data-variant=default],[data-variant=recommendation])[data-size=default]):nth-child(n){padding-block:calc(var(--spacing) * 3)}
+.cx-theme :where(.cx-setting-row[data-layout=split][data-variant=default]):nth-child(n){padding-block:calc(var(--spacing) * 4)}
+.cx-theme :where(.cx-setting-row[data-layout=default][data-variant=featured][data-size=default]):nth-child(n){padding-block:calc(var(--spacing) * 4)}
+.cx-theme :where(.cx-setting-row[data-variant=featured] .cx-setting-title):nth-child(n){font-size:var(--text-base);line-height:var(--cx-source-leading,var(--text-base--line-height))}
+.cx-theme :where(.cx-setting-row:not(:is([data-variant=featured],[data-variant=recommendation])) .cx-setting-title):nth-child(n){font-size:var(--text-sm);line-height:var(--cx-source-leading,var(--text-sm--line-height))}
+.cx-theme :where(.cx-setting-description):nth-child(n){font-size:var(--text-xs);line-height:var(--cx-source-leading,var(--text-xs--line-height))}
+.cx-theme :where(.cx-setting-row[data-variant=recommendation] .cx-setting-title):nth-child(n){font-size:13px}
+.cx-theme :where(.cx-setting-description):nth-child(n){--cx-source-leading:calc(var(--spacing) * 4);line-height:calc(var(--spacing) * 4)}
+.cx-theme :where(.cx-setting-row[data-variant=recommendation] .cx-setting-title):nth-child(n){--cx-source-leading:18.5714px;line-height:18.5714px}
+.cx-theme :where(.cx-setting-row:not([data-variant=nested])[data-label-weight=medium] .cx-setting-title):nth-child(n){--cx-source-font-weight:var(--font-weight-medium);font-weight:var(--font-weight-medium)}
+.cx-theme :where(.cx-setting-description):nth-child(n){text-wrap:wrap}
+.cx-theme :where(.cx-setting-title):nth-child(n){overflow-wrap:break-word}
+.cx-theme :where(.cx-setting-description):nth-child(n){overflow-wrap:break-word}
+.cx-theme :where(.cx-setting-title):nth-child(n){color:var(--color-text)}
+.cx-theme :where(.cx-setting-description):nth-child(n){color:var(--color-text-secondary)}
+.cx-theme :where(.cx-setting-row[data-variant=stacked]):nth-child(n):is(:where(.cx-settings-density)[data-density=compact] :where(:where(.cx-setting-row[data-variant=stacked]):nth-child(n))){gap:calc(var(--spacing) * .5)}
+.cx-theme :where(.cx-setting-row[data-variant=stacked]):nth-child(n):is(:where(.cx-settings-density)[data-density=compact] :where(:where(.cx-setting-row[data-variant=stacked]):nth-child(n))){padding-block:calc(var(--spacing) * 2.5)}
+.cx-theme :where(.cx-setting-title):nth-child(n):is(:where(.cx-settings-density)[data-density=compact] :where(:where(.cx-setting-title):nth-child(n))){--cx-source-leading:calc(var(--spacing) * 4.5);line-height:calc(var(--spacing) * 4.5)}
+.cx-theme :where(.cx-setting-row[data-variant=nested]):nth-child(n):is(:where(.cx-settings-density)[data-density=form] :where(:where(.cx-setting-row[data-variant=nested]):nth-child(n))){min-height:calc(var(--spacing) * 12)}
+.cx-theme :where(.cx-setting-row[data-inset=true][data-variant=nested]):nth-child(n):is(:where(.cx-settings-density)[data-density=form] :where(:where(.cx-setting-row[data-inset=true][data-variant=nested]):nth-child(n))){padding-inline:calc(var(--spacing) * 5)}
+.cx-theme :where(.cx-setting-row[data-variant=stacked]):nth-child(n):is(:where(.cx-settings-density)[data-density=compact] :where(:where(.cx-setting-row[data-variant=stacked]):nth-child(n))):first-child{padding-top:calc(var(--spacing) * 3.5)}
+.cx-theme :where(.cx-setting-row[data-variant=stacked]):nth-child(n):is(:where(.cx-settings-density)[data-density=compact] :where(:where(.cx-setting-row[data-variant=stacked]):nth-child(n))):last-child{padding-bottom:calc(var(--spacing) * 4)}
+.cx-theme :where(.cx-setting-row[data-layout=default]:is([data-variant=default],[data-variant=featured],[data-variant=recommendation])[data-control-sizing=minimum] > .cx-setting-control):nth-child(n):empty{min-width:0}
+@media not all and (width>=40rem){.cx-theme :where(.cx-setting-row[data-variant=nested]):nth-child(n){min-height:0}}
+@media not all and (width>=40rem){.cx-theme :where(.cx-setting-row[data-variant=nested]):nth-child(n){flex-direction:column}}
+@media not all and (width>=40rem){.cx-theme :where(.cx-setting-row[data-variant=nested]):nth-child(n){align-items:stretch}}
+@media not all and (width>=40rem){.cx-theme :where(.cx-setting-row[data-variant=nested] > .cx-setting-control):nth-child(n){justify-content:stretch}}
+@media (width>=40rem){.cx-theme :where(.cx-setting-row[data-layout=split][data-variant=default] > .cx-setting-control):nth-child(n){grid-column:span 2/span 2}}
+@media (width>=40rem){.cx-theme :where(.cx-setting-row[data-layout=split][data-variant=default]):nth-child(n){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (width>=40rem){.cx-theme :where(.cx-setting-row[data-variant=nested]):nth-child(n):is(:where(.cx-settings-density)[data-density=form] :where(:where(.cx-setting-row[data-variant=nested]):nth-child(n))){padding-block:0}}
+@container style(--theme-variant:dark){.cx-theme :where(.cx-setting-row[data-variant=recommendation]):nth-child(n):where(:not([data-theme])){background-color:var(--color-background-secondary-ghost-hover)}}
+.cx-theme :where(.cx-setting-row[data-variant=recommendation]):nth-child(n):where([data-theme=dark]){background-color:var(--color-background-secondary-ghost-hover)}
+@container style(--theme-variant:dark){.cx-theme :where(.cx-setting-row[data-variant=recommendation]):nth-child(n):where(:not([data-theme])){background-color:var(--color-background-secondary-ghost-hover)}}
+.cx-theme .cx-setting-check{flex-shrink:0}

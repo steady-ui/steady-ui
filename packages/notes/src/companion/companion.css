@@ -1,0 +1,278 @@
+.jn-theme .jn-selection-toolbar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  max-inline-size: calc(100vw - 16px);
+  padding: 5px 7px;
+  border: 1px solid rgba(255, 255, 255, .15);
+  border-radius: 10px;
+  background: #111114;
+  color: #f4f4f6;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .22);
+}
+.jn-theme .jn-selection-toolbar[data-floating="true"] { position: fixed; z-index: 10; }
+.jn-theme .jn-selection-toolbar button { display: grid; place-items: center; min-block-size: 27px; padding: 3px 7px; border: 0; border-radius: 6px; background: transparent; font-size: 11.5px; }
+.jn-theme .jn-selection-toolbar button:hover:not(:disabled) { background: rgba(255, 255, 255, .12); }
+.jn-theme .jn-selection-toolbar button:disabled { opacity: .5; }
+.jn-theme .jn-selection-toolbar :focus-visible { outline-color: #60a5fa; outline-offset: 0; }
+.jn-theme .jn-selection-tone { inline-size: 24px; }
+.jn-theme .jn-selection-tone::before { content: ""; inline-size: 13px; block-size: 13px; border-radius: 50%; background: #85b5f5; }
+.jn-theme .jn-selection-tone[data-tone="green"]::before { background: #83c5a9; }
+.jn-theme .jn-selection-tone[data-tone="amber"]::before { background: #e7b774; }
+.jn-theme .jn-selection-divider { inline-size: 1px; block-size: 14px; background: rgba(255, 255, 255, .16); }
+
+/* =========================================================
+   Companion Panel — Clean 3-Zone Swiss Module (No Box-in-Box)
+   ========================================================= */
+.jn-theme .jn-companion-panel {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--jn-card-line);
+  border-radius: var(--jn-reading-radius);
+  background: var(--jn-card);
+  box-shadow: var(--jn-shadow);
+  overflow: hidden;
+}
+
+.jn-theme .jn-companion-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  padding: 0 14px;
+  border-block-end: 1px solid var(--jn-line);
+  background: var(--jn-card);
+}
+.jn-theme .jn-companion-tabs button {
+  position: relative;
+  flex: 1 1 0;
+  min-inline-size: 0;
+  padding: 12px 6px 11px;
+  border: 0;
+  background: transparent;
+  color: var(--jn-muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: -.005em;
+  transition: color 140ms ease;
+}
+.jn-theme .jn-companion-tabs button:hover { color: var(--jn-ink); }
+.jn-theme .jn-companion-tabs [aria-selected="true"] {
+  color: var(--jn-ink);
+  font-weight: 600;
+}
+.jn-theme .jn-companion-tabs [aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 12%;
+  inset-block-end: -1px;
+  block-size: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--jn-ink);
+}
+.jn-theme .jn-companion-tabs button:focus-visible { outline-offset: -3px; border-radius: 6px; }
+
+.jn-theme .jn-companion-body {
+  min-block-size: 148px;
+  max-block-size: min(56vh, 460px);
+  overflow: hidden;
+  font-size: 13px;
+  color: var(--jn-secondary);
+}
+.jn-theme .jn-companion-body > [role="tabpanel"] {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-block-size: min(56vh, 460px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 14px;
+}
+.jn-theme .jn-companion-body > [role="tabpanel"]:focus-visible { outline-offset: -2px; }
+.jn-theme .jn-companion-body > [hidden] { display: none; }
+.jn-theme .jn-companion-body > [role="tabpanel"] > p {
+  margin: 0;
+  padding: 16px 8px;
+  color: var(--jn-muted);
+  font-size: 12.5px;
+  line-height: 1.65;
+  text-align: center;
+}
+
+.jn-theme .jn-companion-footer {
+  padding: 10px 12px;
+  border-block-start: 1px solid var(--jn-line);
+  background: color-mix(in srgb, var(--jn-bg) 72%, var(--jn-card));
+}
+
+.jn-theme .jn-ask-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 6px 5px 11px;
+  border: 1px solid var(--jn-line);
+  border-radius: 9px;
+  background: var(--jn-surface);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+.jn-theme .jn-ask-box:hover { border-color: var(--jn-line-strong); }
+.jn-theme .jn-ask-box:focus-within {
+  border-color: var(--jn-blue);
+  box-shadow: 0 0 0 3px var(--jn-blue-soft);
+}
+.jn-theme .jn-ask-box input {
+  inline-size: 0;
+  flex: 1;
+  min-block-size: 24px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--jn-ink);
+  font-size: 12.5px;
+}
+.jn-theme .jn-ask-box input::placeholder { color: var(--jn-muted); }
+.jn-theme .jn-ask-box button {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  inline-size: 26px;
+  block-size: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: var(--jn-ink);
+  color: var(--jn-bg);
+  transition: background-color 140ms ease, color 140ms ease, opacity 140ms ease;
+}
+.jn-theme .jn-ask-box button:hover:not(:disabled) { opacity: .88; }
+.jn-theme .jn-ask-box button:disabled {
+  background: var(--jn-hover);
+  color: var(--jn-muted);
+  opacity: 1;
+}
+
+/* =========================================================
+   NoteCard — Refined Typography, Accent Quote Slot & Chips
+   ========================================================= */
+.jn-theme .jn-note-card {
+  --jn-note-accent: var(--jn-blue);
+  --jn-note-tint: var(--jn-blue-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 13px 14px;
+  border: 1px solid var(--jn-line);
+  border-radius: var(--jn-radius);
+  background: var(--jn-surface);
+  box-shadow: var(--jn-shadow);
+  color: var(--jn-secondary);
+  font-size: 12.5px;
+  line-height: 1.65;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+.jn-theme .jn-note-card:hover { border-color: var(--jn-line-strong); }
+.jn-theme .jn-note-card[data-tone="green"] {
+  --jn-note-accent: var(--jn-green);
+  --jn-note-tint: var(--jn-mark-green);
+}
+.jn-theme .jn-note-card[data-tone="amber"] {
+  --jn-note-accent: var(--jn-amber);
+  --jn-note-tint: var(--jn-mark-amber);
+}
+.jn-theme .jn-note-card[data-tone="neutral"] {
+  --jn-note-accent: var(--jn-muted);
+  --jn-note-tint: var(--jn-hover);
+}
+
+/* Inside CompanionPanel: subtle recessed whisper-tint surface to prevent double heavy shadows */
+.jn-theme .jn-companion-panel .jn-note-card {
+  background: color-mix(in srgb, var(--jn-bg) 55%, var(--jn-card));
+  box-shadow: none;
+}
+.jn-theme .jn-companion-panel .jn-note-card:hover {
+  background: var(--jn-surface);
+}
+.jn-theme .jn-note-card + .jn-note-card { margin-block-start: 0; }
+.jn-theme .jn-exchanges { display: flex; flex-direction: column; gap: 10px; }
+.jn-theme .jn-exchanges:empty { display: none; }
+
+.jn-theme .jn-note-quote {
+  margin: 0 0 2px;
+  padding: 8px 11px;
+  border: 1px solid color-mix(in srgb, var(--jn-note-accent) 14%, var(--jn-line));
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--jn-note-accent) 5%, var(--jn-bg));
+  color: var(--jn-secondary);
+  font-size: 12.5px;
+  font-weight: 450;
+  line-height: 1.6;
+}
+.jn-theme .jn-note-card[data-tone="neutral"] .jn-note-quote {
+  border-color: var(--jn-line);
+  background: var(--jn-bg);
+}
+
+.jn-theme .jn-note-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.jn-theme .jn-note-title {
+  color: var(--jn-ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -.01em;
+}
+.jn-theme .jn-note-meta {
+  flex-shrink: 0;
+  color: var(--jn-muted);
+  font-size: 11px;
+}
+.jn-theme .jn-note-body {
+  color: var(--jn-secondary);
+  font-size: 12.5px;
+  line-height: 1.66;
+}
+
+.jn-theme .jn-note-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0;
+}
+.jn-theme .jn-note-tags li {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px solid var(--jn-line);
+  border-radius: 999px;
+  background: var(--jn-surface);
+  color: var(--jn-muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+.jn-theme .jn-note-tags li::before {
+  content: "#";
+  margin-inline-end: 2px;
+  opacity: .55;
+}
+
+.jn-theme[data-preset="pure"] .jn-companion-panel {
+  border-color: var(--jn-line);
+}
+.jn-theme[data-preset="pure"] .jn-companion-panel .jn-note-card {
+  background: var(--jn-bg);
+}
+.jn-theme[data-preset="pure"] .jn-ask-box {
+  border-radius: 999px;
+  padding-inline: 14px 6px;
+}
+.jn-theme[data-preset="pure"] .jn-ask-box button {
+  border-radius: 999px;
+}

@@ -1,0 +1,69 @@
+{
+  "name": "@steady-ui/notes",
+  "version": "0.1.1",
+  "license": "MIT",
+  "type": "module",
+  "description": "Steady UI Notes — Modern Swiss-crisp React UI kit for content collections, Markdown reading, AI companion, and writing spaces",
+  "homepage": "https://github.com/steady-ui/steady-ui#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/steady-ui/steady-ui.git",
+    "directory": "packages/notes"
+  },
+  "bugs": {
+    "url": "https://github.com/steady-ui/steady-ui/issues"
+  },
+  "keywords": [
+    "react",
+    "ui",
+    "design-system",
+    "component-library",
+    "markdown-reader",
+    "markdown-editor",
+    "notes",
+    "knowledge-base",
+    "ai-companion",
+    "swiss-design",
+    "dark-mode",
+    "typescript",
+    "steady-ui"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md",
+    "AI-GUIDE.md",
+    "DESIGN.md"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./templates": {
+      "types": "./dist/templates.d.ts",
+      "import": "./dist/templates.js"
+    },
+    "./styles.css": {
+      "types": "./dist/styles.css.d.ts",
+      "default": "./dist/styles.css"
+    }
+  },
+  "scripts": {
+    "build": "node ../../workbench/tools/build-steady-notes.mjs",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=18.3.0 <20",
+    "react-dom": ">=18.3.0 <20"
+  },
+  "dependencies": {
+    "highlight.js": "^11.11.1"
+  }
+}

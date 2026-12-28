@@ -1,0 +1,40 @@
+name: Bug Report
+description: Report a visual, accessibility, layout, or runtime issue in Steady UI
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      options:
+        - "@steady-ui/studio"
+        - "@steady-ui/notes"
+        - "Documentation / Gallery"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Package Version
+      placeholder: "e.g. 0.44.0 / 0.1.1"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the issue clearly, including theme (light/dark) and viewport width if visual.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Reproduction
+      description: Code snippet, StackBlitz/CodeSandbox link, or screenshots.
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "React version, bundler (Vite/Next), browser, OS"

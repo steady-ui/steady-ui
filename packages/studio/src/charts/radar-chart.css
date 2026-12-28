@@ -1,0 +1,6 @@
+.cx-radar-grid { fill: none; stroke: var(--cx-border); }
+.cx-radar-grid line[data-active] { stroke: var(--cx-secondary); stroke-dasharray: 3 3; }
+.cx-radar-series { stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.cx-radar-series circle { stroke-dasharray: none; }
+.cx-radar text { fill: var(--cx-secondary); font-size: 11px; }
+.cx-radar text[data-active] { fill: var(--cx-ink); font-weight: var(--cx-weight-semibold); }

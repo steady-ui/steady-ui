@@ -1,0 +1,41 @@
+/* ZhVZ.F and KM95.ty shared native range declarations. */
+.cx-theme .cx-theme-contrast{display:flex}
+.cx-theme .cx-range{height:calc(var(--spacing) * .5)}
+.cx-theme .cx-theme-contrast{height:calc(var(--spacing) * 9)}
+.cx-theme .cx-theme-contrast output{width:calc(var(--spacing) * 9)}
+.cx-theme .cx-range{min-width:0}
+.cx-theme .cx-theme-contrast{min-width:12rem}
+.cx-theme .cx-range{flex:1}
+.cx-theme .cx-range{cursor:var(--cursor-interaction)}
+.cx-theme .cx-range{appearance:none}
+.cx-theme .cx-theme-contrast{align-items:center}
+.cx-theme .cx-theme-contrast{gap:calc(var(--spacing) * 2.5)}
+.cx-theme .cx-range{border-radius:var(--radius-full)}
+.cx-theme .cx-range{background-color:var(--color-border)}
+.cx-theme .cx-theme-contrast output{text-align:end}
+.cx-theme .cx-theme-contrast output{font-size:var(--text-sm);line-height:var(--cx-source-leading,var(--text-sm--line-height))}
+.cx-theme .cx-range{color:var(--color-text)}
+.cx-theme .cx-theme-contrast output{color:var(--color-text)}
+.cx-theme .cx-theme-contrast output{--cx-source-numeric-spacing:tabular-nums;font-variant-numeric:var(--cx-source-ordinal, ) var(--cx-source-slashed-zero, ) var(--cx-source-numeric-figure, ) var(--cx-source-numeric-spacing, ) var(--cx-source-numeric-fraction, )}
+@media not all and (width>=40rem){.cx-theme .cx-theme-contrast{width:100%}}
+@media not all and (width>=40rem){.cx-theme .cx-theme-contrast{min-width:0}}
+.cx-theme .cx-range::-moz-range-thumb{height:calc(var(--spacing) * 5)}
+.cx-theme .cx-range::-moz-range-thumb{width:calc(var(--spacing) * 5)}
+.cx-theme .cx-range::-moz-range-thumb{border-radius:var(--radius-full)}
+.cx-theme .cx-range::-moz-range-thumb{border-style:var(--cx-source-border-style);border-width:1px}
+.cx-theme .cx-range::-moz-range-thumb{border-color:#0000}
+.cx-theme .cx-range::-moz-range-thumb{background-color:currentColor}
+.cx-theme .cx-range::-moz-range-thumb{--cx-source-shadow:0px 1px 2px -1px var(--cx-source-shadow-color,#00000014);box-shadow:var(--cx-source-inset-shadow), var(--cx-source-inset-ring-shadow), var(--cx-source-ring-offset-shadow), var(--cx-source-ring-shadow), var(--cx-source-shadow)}
+.cx-theme .cx-range::-moz-range-track{height:calc(var(--spacing) * .5)}
+.cx-theme .cx-range::-moz-range-track{border-radius:var(--radius-full)}
+.cx-theme .cx-range::-webkit-slider-runnable-track{height:calc(var(--spacing) * .5)}
+.cx-theme .cx-range::-webkit-slider-runnable-track{border-radius:var(--radius-full)}
+.cx-theme .cx-range::-webkit-slider-thumb{margin-top:-9px}
+.cx-theme .cx-range::-webkit-slider-thumb{height:calc(var(--spacing) * 5)}
+.cx-theme .cx-range::-webkit-slider-thumb{width:calc(var(--spacing) * 5)}
+.cx-theme .cx-range::-webkit-slider-thumb{appearance:none}
+.cx-theme .cx-range::-webkit-slider-thumb{border-radius:var(--radius-full)}
+.cx-theme .cx-range::-webkit-slider-thumb{border-style:var(--cx-source-border-style);border-width:1px}
+.cx-theme .cx-range::-webkit-slider-thumb{border-color:#0000}
+.cx-theme .cx-range::-webkit-slider-thumb{background-color:currentColor}
+.cx-theme .cx-range::-webkit-slider-thumb{--cx-source-shadow:0px 1px 2px -1px var(--cx-source-shadow-color,#00000014);box-shadow:var(--cx-source-inset-shadow), var(--cx-source-inset-ring-shadow), var(--cx-source-ring-offset-shadow), var(--cx-source-ring-shadow), var(--cx-source-shadow)}

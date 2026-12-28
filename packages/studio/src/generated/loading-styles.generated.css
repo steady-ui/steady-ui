@@ -1,0 +1,14 @@
+/* RNul.y root; shared spin keyframes live in source-utilities.generated.css. */
+.cx-theme .cx-source-loading{display:inline-flex}
+.cx-theme .cx-source-loading{height:fit-content}
+.cx-theme .cx-source-loading{width:fit-content}
+.cx-theme .cx-source-loading{align-items:center}
+.cx-theme .cx-source-loading{justify-content:center}
+.cx-theme .cx-source-loading{--cx-source-leading:1;line-height:1}
+.cx-theme .cx-source-loading{--cx-source-contain-layout:layout;contain:var(--cx-source-contain-size, ) var(--cx-source-contain-layout, ) var(--cx-source-contain-paint, ) var(--cx-source-contain-style, )}
+.cx-theme .cx-source-loading{--cx-source-contain-paint:paint;contain:var(--cx-source-contain-size, ) var(--cx-source-contain-layout, ) var(--cx-source-contain-paint, ) var(--cx-source-contain-style, )}
+.cx-theme .cx-source-loading{--cx-source-contain-style:style;contain:var(--cx-source-contain-size, ) var(--cx-source-contain-layout, ) var(--cx-source-contain-paint, ) var(--cx-source-contain-style, )}
+.cx-theme .cx-source-loading:where(:root[data-reduced-motion=false] .cx-source-loading){animation:var(--animate-spin)}
+@media (prefers-reduced-motion:no-preference){.cx-theme .cx-source-loading:where(:root:not([data-reduced-motion]) .cx-source-loading){animation:var(--animate-spin)}}
+.cx-theme .cx-source-loading:where(:root[data-reduced-motion=false] .cx-source-loading){animation-play-state:var(--decorative-animation-play-state,running)}
+@media (prefers-reduced-motion:no-preference){.cx-theme .cx-source-loading:where(:root:not([data-reduced-motion]) .cx-source-loading){animation-play-state:var(--decorative-animation-play-state,running)}}

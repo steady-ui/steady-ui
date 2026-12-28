@@ -1,0 +1,84 @@
+.cx-theme .cx-carousel {
+  display: grid;
+  gap: 10px;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.cx-theme .cx-carousel-stage {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-inline-size: 0;
+}
+
+.cx-theme .cx-carousel-arrow {
+  flex: none;
+}
+
+.cx-theme .cx-carousel-viewport {
+  display: flex;
+  align-items: stretch;
+  flex: 1;
+  min-inline-size: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: 12px;
+  outline: none;
+}
+
+.cx-theme .cx-carousel-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.cx-theme .cx-carousel-viewport:focus-visible {
+  outline: 2px solid var(--cx-ring);
+  outline-offset: 2px;
+}
+
+.cx-theme .cx-carousel-item {
+  flex: 0 0 100%;
+  min-inline-size: 0;
+  scroll-snap-align: start;
+}
+
+.cx-theme .cx-carousel[data-align='center'] .cx-carousel-item {
+  scroll-snap-align: center;
+}
+
+.cx-theme .cx-carousel-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.cx-theme .cx-carousel-dot {
+  inline-size: 7px;
+  block-size: 7px;
+  border-radius: 999px;
+  background: light-dark(rgb(0 0 0 / .16), rgb(255 255 255 / .2));
+  cursor: pointer;
+  transition: inline-size 160ms ease, background-color 160ms ease;
+}
+
+.cx-theme .cx-carousel-dot:hover {
+  background: light-dark(rgb(0 0 0 / .32), rgb(255 255 255 / .38));
+}
+
+.cx-theme .cx-carousel-dot[data-active] {
+  inline-size: 18px;
+  background: var(--cx-ink);
+}
+
+.cx-theme .cx-carousel-dot:focus-visible {
+  outline: 2px solid var(--cx-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-theme .cx-carousel-dot {
+    transition: none;
+  }
+}

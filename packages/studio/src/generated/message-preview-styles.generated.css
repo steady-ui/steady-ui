@@ -1,0 +1,92 @@
+/* Archived vHM0 / Mseq / FNgq declarations; generated without sampled styles. */
+.cx-theme .cx-user-bubble-outline{pointer-events:none}
+.cx-theme .cx-browser-decode{pointer-events:none}
+.cx-theme .cx-user-bubble-outline{position:absolute}
+.cx-theme .cx-browser-preview .cx-browser-frame{position:absolute}
+.cx-theme .cx-browser-status{position:absolute}
+.cx-theme .cx-browser-decode{position:absolute}
+.cx-theme .cx-user-bubble{position:relative}
+.cx-theme .cx-browser-preview{position:relative}
+.cx-theme .cx-user-bubble-outline{inset:0}
+.cx-theme .cx-browser-preview .cx-browser-frame{inset:0}
+.cx-theme .cx-browser-status{inset:0}
+.cx-theme .cx-browser-decode:not([data-hidden]){inset:0}
+.cx-theme .cx-browser-preview{display:flex}
+.cx-theme .cx-browser-status{display:flex}
+.cx-theme .cx-browser-decode[data-hidden]{width:1px;height:1px}
+.cx-theme .cx-browser-preview[data-ready]{height:var(--browser-preview-content-height,100%)}
+.cx-theme .cx-browser-preview .cx-browser-frame{height:var(--browser-preview-content-height,100%)}
+.cx-theme .cx-browser-decode:not([data-hidden]){height:var(--browser-preview-content-height,100%)}
+.cx-theme .cx-user-bubble-outline{height:100%}
+.cx-theme .cx-browser-preview:not([data-ready]){height:100%}
+.cx-theme .cx-browser-preview{min-height:0}
+.cx-theme .cx-agent-builder{min-height:0}
+.cx-theme .cx-user-bubble-outline{width:100%}
+.cx-theme .cx-browser-preview{width:100%}
+.cx-theme .cx-browser-preview .cx-browser-frame{width:100%}
+.cx-theme .cx-browser-decode:not([data-hidden]){width:100%}
+.cx-theme .cx-user-bubble{max-width:var(--user-chat-width)}
+.cx-theme .cx-user-bubble{min-width:0}
+.cx-theme .cx-browser-preview{min-width:0}
+.cx-theme .cx-agent-builder{flex:1}
+.cx-theme .cx-browser-preview{flex-direction:column}
+.cx-theme .cx-browser-status{align-items:center}
+.cx-theme .cx-browser-status{justify-content:center}
+.cx-theme .cx-browser-preview{overflow:clip}
+.cx-theme .cx-user-bubble{overflow:hidden}
+.cx-theme .cx-agent-builder{overflow-y:auto}
+.cx-theme .cx-user-bubble:not(.cx-user-bubble-temporary){border-radius:var(--radius-2xl)}
+.cx-theme .cx-browser-preview{background-color:var(--color-surface)}
+.cx-theme .cx-browser-preview .cx-browser-frame{background-color:var(--color-surface)}
+.cx-theme .cx-agent-builder{background-color:var(--color-surface)}
+.cx-theme .cx-user-bubble{background-color:var(--color-background-user-message)}
+.cx-theme .cx-browser-preview .cx-browser-frame{object-fit:var(--browser-preview-fit,contain)}
+.cx-theme .cx-browser-decode:not([data-hidden]){object-fit:var(--browser-preview-fit,contain)}
+.cx-theme .cx-browser-status{padding:calc(var(--spacing) * 4)}
+.cx-theme .cx-user-bubble{padding-inline:var(--thread-content-margin)}
+.cx-theme .cx-user-bubble[data-compact]{padding-block:calc(var(--spacing) * 2)}
+.cx-theme .cx-user-bubble:not([data-compact]){padding-block:calc(var(--spacing) * 2.5)}
+.cx-theme .cx-browser-status{text-align:center}
+.cx-theme .cx-user-bubble{text-align:start}
+.cx-theme .cx-browser-status{font-size:var(--text-xs);line-height:var(--cx-source-leading,var(--text-xs--line-height))}
+.cx-theme .cx-user-bubble[data-empty]{--cx-source-leading:1;line-height:1}
+.cx-theme .cx-user-bubble{overflow-wrap:break-word}
+.cx-theme .cx-browser-status{color:var(--color-text-secondary)}
+.cx-theme .cx-user-bubble{color:var(--color-text-user-message)}
+.cx-theme .cx-browser-decode[data-hidden]{opacity:0}
+.cx-theme .cx-browser-preview .cx-browser-frame[data-crossfade]{transition-property:opacity;transition-timing-function:var(--cx-source-ease,var(--default-transition-timing-function));transition-duration:var(--cx-source-duration,var(--default-transition-duration))}
+.cx-theme .cx-browser-preview .cx-browser-frame[data-crossfade]{--cx-source-duration:var(--transition-duration-basic);transition-duration:var(--transition-duration-basic)}
+.cx-theme .cx-browser-preview .cx-browser-frame[data-crossfade]{--cx-source-ease:var(--ease-out);transition-timing-function:var(--ease-out)}
+.cx-theme .cx-browser-preview{user-select:none}
+.cx-theme .cx-browser-preview .cx-browser-frame[data-crossfade]:where(:root[data-reduced-motion=true] .cx-browser-preview .cx-browser-frame[data-crossfade]){transition-property:none}
+@media (prefers-reduced-motion:reduce){.cx-theme .cx-browser-preview .cx-browser-frame[data-crossfade]:where(:root:not([data-reduced-motion]) .cx-browser-preview .cx-browser-frame[data-crossfade]){transition-property:none}}
+@starting-style {.cx-theme .cx-browser-preview .cx-browser-frame[data-crossfade]{opacity:0}}
+.cx-theme .cx-user-bubble .contain-inline-size{contain:initial}
+.cx-theme .cx-agent-builder{scrollbar-color:var(--color-border) transparent}
+@supports (corner-shape:superellipse(1.5)){.cx-theme .cx-user-bubble:not(.cx-user-bubble-temporary){corner-shape:var(--codex-corner-shape)}}
+.cx-theme .cx-user-bubble{--user-chat-width:70%;--radius-2xl:calc(var(--spacing) * 5.5);--thread-content-margin:calc(var(--spacing) * 4)}
+.cx-theme .cx-user-bubble-start{--user-chat-width:100%}
+.cx-theme .cx-user-bubble-compact{--color-background-user-message:var(--compact-user-message-bubble-background,var(--color-background-user-message-compact));--color-text-user-message:var(--compact-user-message-bubble-foreground,var(--color-text));--user-chat-width:min(456px, 100%);--radius-2xl:calc(var(--spacing) * 4);--thread-content-margin:calc(var(--spacing) * 3);corner-shape:superellipse(1);width:fit-content}
+.cx-theme .cx-user-bubble-other{--color-background-user-message:var(--color-background-other-user-message);--color-text-user-message:var(--color-text)}
+.cx-theme .cx-user-bubble-accent{--color-background-user-message:color-mix(in srgb, var(--user-message-accent-color) 10%, transparent);--color-text-user-message:var(--color-text)}
+.cx-theme .cx-user-bubble-compact [data-markdown-text-tone=user-message]{--markdown-line-height:calc(var(--markdown-font-size) + 4px);letter-spacing:-.01em}
+.cx-theme .cx-user-bubble-temporary{border-radius:var(--radius-2xl);corner-shape:round}
+.cx-theme .cx-user-bubble-outline{container-type:size}
+.cx-theme .cx-user-bubble-outline rect{rx:calc(min(var(--radius-2xl), 50cqmin) - .5px);ry:calc(min(var(--radius-2xl), 50cqmin) - .5px)}
+@media print{.cx-theme [data-conversation-print] .cx-user-bubble{--color-text-user-message:var(--color-text);background:0 0!important;overflow:visible!important}}
+@media print{.cx-theme [data-conversation-print][data-print-formatting] .cx-user-bubble{background:var(--color-background-user-message)!important}}
+.cx-theme .cx-agent-layout{--agent-preview-layout:stacked;align-items:start;display:grid}
+.cx-theme .cx-agent-settings{flex-direction:column;gap:24px;min-width:0;padding:32px 24px 48px 48px;display:flex}
+.cx-theme .cx-agent-preview{opacity:0;visibility:hidden;grid-template-rows:0fr;min-width:0;transition:grid-template-rows .24s,opacity .18s,transform .24s,visibility 0s .24s;display:grid;overflow:clip;transform:translateY(12px)}
+.cx-theme .cx-agent-preview[data-open]{opacity:1;visibility:visible;grid-template-rows:1fr;transition-delay:0s;transform:none}
+.cx-theme .cx-agent-preview-clip{min-height:0;overflow:clip}
+.cx-theme .cx-agent-preview-content{background:var(--color-surface-secondary);padding:24px}
+@container agent-builder (width>=960px){.cx-theme .cx-agent-layout{--agent-preview-layout:side-by-side;grid-template-columns:minmax(0,1fr) 0;transition:grid-template-columns .24s}}
+@container agent-builder (width>=960px){.cx-theme .cx-agent-layout:not([data-preview-mode=closed]){grid-template-columns:minmax(0,1fr) 410px}}
+@container agent-builder (width>=960px){.cx-theme .cx-agent-preview{grid-template-rows:1fr;position:sticky;top:0;transform:translate(12px)}}
+@container agent-builder (width>=960px){.cx-theme .cx-agent-preview[data-open]{transform:none}}
+@container agent-builder (width>=960px){.cx-theme .cx-agent-preview-content{width:410px}}
+@container agent-builder (width>=960px){.cx-theme .cx-agent-layout[data-preview-mode=automatic],.cx-theme .cx-agent-layout[data-preview-mode=automatic] .cx-agent-preview{transition:none}}
+@media (prefers-reduced-motion:reduce){.cx-theme .cx-agent-layout,.cx-theme .cx-agent-preview{transition:none;transform:none}}
+@container agent-builder (width<=640px){.cx-theme .cx-agent-settings{padding:24px 20px}}
+.cx-theme .cx-agent-settings>:empty:not([data-loading-indicator]):not(.profileLoadingBlock-TqfXHt){display:none}

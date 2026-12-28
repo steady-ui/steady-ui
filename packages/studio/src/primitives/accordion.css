@@ -1,0 +1,29 @@
+.cx-accordion { min-width: 0; color: var(--cx-ink, CanvasText); }
+.cx-accordion-item { border-bottom: 1px solid var(--cx-border, #8885); }
+.cx-accordion-heading { margin: 0; }
+button.cx-accordion-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--cx-small-size, 13px);
+  font-weight: var(--cx-weight-medium, 500);
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.cx-accordion-trigger:hover:enabled { background: var(--cx-hover, #8881); }
+.cx-accordion-trigger:focus-visible { outline: 1px solid var(--cx-ring, Highlight); outline-offset: -1px; }
+.cx-accordion-trigger:disabled { color: var(--cx-secondary, GrayText); cursor: default; }
+.cx-accordion-trigger svg { flex: none; color: var(--cx-secondary, currentColor); }
+.cx-accordion-trigger[aria-expanded='true'] svg { transform: rotate(180deg); }
+.cx-accordion-panel { min-width: 0; padding: 3px 8px 10px; }

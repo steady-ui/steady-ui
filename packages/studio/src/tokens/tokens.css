@@ -1,0 +1,103 @@
+@import '../generated/theme-tokens.generated.css';
+@import '../generated/browser-tokens.generated.css';
+@import '../generated/source-properties.generated.css';
+@import '../generated/source-utilities.generated.css';
+@import '../generated/foundation-shapes.generated.css';
+
+/* Public Steady UI Studio semantic design tokens scoped to .cx-theme.
+   Three neutral surfaces (--cx-workspace-surface / --cx-card-surface / --cx-elevated)
+   drive light and dark themes consistently across desktop and browser hosts. */
+:root,
+.cx-theme {
+  --cx-z-sticky: 20;
+  --cx-z-action-bar: 40;
+  --cx-z-drawer: 180;
+  --cx-z-dialog: 200;
+  --cx-z-popover: 260;
+  --cx-z-toast: 400;
+}
+
+.cx-theme {
+  isolation: isolate;
+  color-scheme: light;
+  --theme-variant: light;
+  /* app-color-background-* and color-surface-* */
+  /* Primary-soft is supplied by the native host. Preserve the existing field fallback. */
+  /* Outline button surface token. */
+  --cx-outline-surface: var(--color-background-neutral-soft-alpha);
+  --cx-workspace-surface: light-dark(color-mix(in srgb,var(--cx-surface) 96.5%,black),var(--cx-surface));
+  --cx-card-surface: light-dark(var(--cx-surface),color-mix(in srgb,var(--cx-surface) 98.2%,white));
+  --cx-overlay-surface: color-mix(in oklab,var(--cx-surface) 90%,transparent);
+  --cx-attachment-surface: var(--cx-surface);
+  --cx-attachment-hover: var(--cx-elevated);
+  --cx-description: var(--app-color-text-foreground-tertiary);
+  /* Small, readable labels on workspace, card and summary surfaces. */
+  --cx-caption-ink: light-dark(color-mix(in srgb, var(--cx-secondary) 68%, var(--cx-ink)), var(--cx-secondary));
+  /* color-text / secondary / tertiary / border / border-strong / secondary-ghost-hover */
+  --cx-file-selected: light-dark(color-mix(in oklab,#1a1c1f 5%,transparent),rgb(255 255 255 / .05));
+  --cx-unread: #3a83f7;
+  --cx-solid-ink: var(--cx-surface);
+  /* checkbox checked -> gray-900; indicator -> gray-0 */
+  --cx-check-border: light-dark(#cdcdcd,#5d5d5d);
+  --cx-check-hover-border: light-dark(#afafaf,#8f8f8f);
+  --cx-check-disabled: light-dark(#fcfcfc,#212121);
+  --cx-check-disabled-border: light-dark(#dfdfdf,#303030);
+  --cx-check-disabled-checked: light-dark(#afafaf,#212121);
+  --cx-check-disabled-ink: light-dark(#fff,#181818);
+  --cx-divider-border: light-dark(rgb(21 21 21 / .047),rgb(255 255 255 / .047));
+  --cx-scrim: #0002;
+  --cx-shadow: 0 0 0 .5px var(--cx-border),0 4px 8px -2px rgb(0 0 0 / .10);
+  --cx-menu-shadow: 0 0 0 .5px var(--cx-border),0 8px 16px -4px rgb(0 0 0 / .12);
+  --cx-composer-shadow: 0 0 0 1px #0000000a,0 2px 8px #0000000a,0 4px 80px 8px #00000006;
+  /* tooltip-* desktop contract */
+  --cx-tooltip-shadow: 0 8px 18px #0f172a33;
+  --cx-control-radius: var(--radius-button-action);
+  --cx-icon-radius: var(--radius-md);
+  --cx-small-leading: calc(var(--cx-small-size) * 1.42857142857);
+  /* 113397 settings defaults -> 907538 theme provider -> MarkdownRoot. */
+  --cx-chat-leading: calc(var(--cx-chat-size) * 1.625);
+  --cx-markdown-space: calc(var(--cx-chat-size) / 4);
+  --cx-mark-background: light-dark(rgb(250 204 21 / .32), rgb(202 138 4 / .32));
+  color: var(--cx-ink);
+  font: var(--cx-weight-normal) var(--cx-body-size)/1.5 var(--cx-font);
+  -webkit-font-smoothing: antialiased;
+  font-synthesis-weight: none;
+  tab-size: 4;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+.dark .cx-theme:not([data-theme=light]),.cx-theme.dark,.cx-theme[data-theme=dark] {
+  color-scheme: dark;
+  --theme-variant: dark;
+  --cx-composer-shadow: inset 0 0 1px #fff3;
+}
+.cx-theme[data-theme=light] { color-scheme: light; --theme-variant: light; }
+:where(.cx-theme,.cx-theme *),:where(.cx-theme,.cx-theme *)::before,:where(.cx-theme,.cx-theme *)::after { box-sizing: border-box; margin: 0; padding: 0; border: 0 solid currentColor; }
+.cx-theme :where(*) { scrollbar-color: var(--scrollbar-color) transparent; scrollbar-width: thin; }
+.cx-theme :where(h1,h2,h3,h4,h5,h6,p,pre,ol,ul,blockquote,fieldset) { margin: 0; }
+.cx-theme :where(h1,h2,h3,h4,h5,h6) { font-size: inherit; font-weight: inherit; }
+.cx-theme :where(ol,ul) { padding: 0; }
+.cx-theme :where(button,select,input,textarea) { font: inherit; font-feature-settings: inherit; font-variation-settings: inherit; letter-spacing: inherit; color: inherit; opacity: 1; background-color: transparent; border-radius: 0; }
+.cx-theme :where(input,textarea,select,optgroup) { appearance: none; box-shadow: none; filter: none; outline-offset: 0; outline-width: 2px; }
+.cx-theme :where(button) { padding: 0; border-width: 0; background: transparent; appearance: button; vertical-align: middle; }
+.cx-theme :where(a,button,input,label,select,textarea) { touch-action: manipulation; }
+.cx-theme :where(b,strong) { font-weight: var(--cx-weight-semibold); }
+.cx-theme :where(img,svg,video,canvas,audio,iframe,embed,object) { vertical-align: middle; display: block; }
+.cx-theme :where(img,svg) { flex-grow: 0; flex-shrink: 0; }
+.cx-theme :where(img,video) { max-width: 100%; height: auto; }
+.cx-theme :where(table) { text-indent: 0; border-color: inherit; border-collapse: collapse; font-weight: inherit; color: inherit; }
+.cx-theme :where(hr) { height: 0; color: inherit; border-top-width: 1px; }
+.cx-theme :where(code,kbd,samp,pre) { font-family: var(--font-mono); font-feature-settings: normal; font-variation-settings: normal; font-size: 1em; }
+
+/* Accessible labels are also used by controls without the feedback styles. */
+.cx-theme .cx-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border-width: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  overflow: hidden;
+}

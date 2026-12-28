@@ -1,0 +1,3 @@
+.cx-loading-overlay { position: relative; min-width: 0; }
+.cx-loading-overlay-cover { position: absolute; z-index: 1; inset: 0; border-radius: inherit; display: grid; place-items: center; background: color-mix(in srgb, var(--cx-surface) 80%, transparent); }
+.cx-loading-overlay-message { display: flex; gap: 8px; align-items: center; padding: 10px 14px; border: 1px solid var(--cx-border); border-radius: 8px; background: var(--cx-surface); color: var(--cx-ink); font-size: var(--cx-small-size, 13px); }

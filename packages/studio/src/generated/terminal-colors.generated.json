@@ -1,0 +1,76 @@
+{
+  "source": {
+    "file": "webview/assets/async/940561.ec22b91b40.js",
+    "fileSha256": "3fe470e0745c8eae9e1109bb4c583d5362244507452977ae884861422cb72e56",
+    "start": 287582,
+    "end": 289364,
+    "offsetUnit": "utf16-code-units",
+    "sha256": "79158e30a2af0b28ba3d303e95a123bfdedf73f10908e4712e42f86da470e338"
+  },
+  "ansi": [
+    [
+      "black",
+      "--color-codex-terminal-ansi-black"
+    ],
+    [
+      "red",
+      "--color-codex-terminal-ansi-red"
+    ],
+    [
+      "green",
+      "--color-codex-terminal-ansi-green"
+    ],
+    [
+      "yellow",
+      "--color-codex-terminal-ansi-yellow"
+    ],
+    [
+      "blue",
+      "--color-codex-terminal-ansi-blue"
+    ],
+    [
+      "magenta",
+      "--color-codex-terminal-ansi-magenta"
+    ],
+    [
+      "cyan",
+      "--color-codex-terminal-ansi-cyan"
+    ],
+    [
+      "white",
+      "--color-codex-terminal-ansi-white"
+    ],
+    [
+      "brightBlack",
+      "--color-codex-terminal-ansi-bright-black"
+    ],
+    [
+      "brightRed",
+      "--color-codex-terminal-ansi-bright-red"
+    ],
+    [
+      "brightGreen",
+      "--color-codex-terminal-ansi-bright-green"
+    ],
+    [
+      "brightYellow",
+      "--color-codex-terminal-ansi-bright-yellow"
+    ],
+    [
+      "brightBlue",
+      "--color-codex-terminal-ansi-bright-blue"
+    ],
+    [
+      "brightMagenta",
+      "--color-codex-terminal-ansi-bright-magenta"
+    ],
+    [
+      "brightCyan",
+      "--color-codex-terminal-ansi-bright-cyan"
+    ],
+    [
+      "brightWhite",
+      "--color-codex-terminal-ansi-bright-white"
+    ]
+  ]
+}

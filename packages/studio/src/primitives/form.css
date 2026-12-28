@@ -1,0 +1,15 @@
+.cx-form, .cx-form-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 14px;
+  min-width: 0;
+  color: var(--cx-ink);
+}
+.cx-form-list, [data-cx-density=compact] .cx-form { gap: 9px; }
+.cx-form-error { color: var(--cx-danger); font-size: var(--cx-small-size); overflow-wrap: anywhere; }
+.cx-form-field[data-invalid] :is(.cx-option-trigger, .cx-check-shape) { border-color: var(--cx-danger); }
+.cx-form-field > .cx-option-select { width: 100%; }
+.cx-form-field > small { overflow-wrap: anywhere; }
+.cx-form-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: flex-end; }
+.cx-form-actions > output { margin-inline-end: auto; font-size: var(--cx-small-size); color: var(--cx-secondary); }

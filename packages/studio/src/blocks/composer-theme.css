@@ -1,0 +1,16 @@
+/* Semantic surface and action roles scoped to the composer and its standalone primary action. */
+.cx-composer,.cx-send {
+  --cx-composer-action-background: var(--color-background-composer-primary);
+  --cx-composer-action-foreground: var(--color-text-composer-primary);
+  --cx-composer-font: var(--cx-font);
+  font-synthesis-weight: none;
+}
+.cx-composer {
+  --cx-composer-code-surface: var(--cx-editor);
+  --cx-composer-editor-line-height: 20px;
+  --cx-composer-editor-min-height: 40px;
+  --cx-composer-editor-padding: 0 12px;
+  --cx-composer-input-footer-spacing: 8px;
+  --cx-composer-footer-bottom: 8px;
+  --cx-composer-placeholder-opacity: .5;
+}
