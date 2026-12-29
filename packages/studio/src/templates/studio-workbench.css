@@ -54,6 +54,19 @@
 .cx-wb-brand:hover {
   opacity: 0.86;
 }
+.cx-wb-brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  color: var(--cx-ink);
+  flex: none;
+}
+.cx-wb-brand-mark svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
 .cx-wb-brand-badge {
   display: inline-flex;
   align-items: center;

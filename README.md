@@ -1,4 +1,11 @@
-# Steady UI
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/logo-light.svg" />
+    <img src="docs/assets/logo-light.svg" alt="Steady UI logo" width="28" height="28" align="absmiddle" />
+  </picture>
+  &nbsp;Steady UI
+</h1>
 
 English · [简体中文](README.zh-CN.md)
 

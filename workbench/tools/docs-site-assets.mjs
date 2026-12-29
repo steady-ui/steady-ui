@@ -52,7 +52,8 @@ img { max-width: 100%; height: auto; display: block; }
 .topbar { position: sticky; top: 0; z-index: 50; height: 56px; border-bottom: 1px solid var(--border-subtle); background: color-mix(in srgb, var(--bg-workspace) 88%, transparent); backdrop-filter: blur(12px); }
 .topbar-inner { max-width: 1320px; margin: 0 auto; height: 100%; padding: 0 20px; display: flex; align-items: center; gap: 20px; min-width: 0; }
 .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 650; font-size: 15px; letter-spacing: -0.02em; white-space: nowrap; flex: none; }
-.brand-mark { width: 22px; height: 22px; border-radius: 6px; background: var(--ink-primary); color: var(--bg-card); display: inline-grid; place-items: center; font-size: 12px; font-weight: 700; }
+.brand-mark { width: 20px; height: 20px; color: var(--ink-primary); display: inline-grid; place-items: center; flex: none; }
+.brand-mark svg { width: 100%; height: 100%; display: block; }
 .topnav { display: flex; align-items: center; gap: 4px; min-width: 0; }
 .topnav a { padding: 6px 10px; border-radius: 7px; font-size: 13.5px; color: var(--ink-secondary); font-weight: 500; transition: background 0.12s, color 0.12s; white-space: nowrap; }
 .topnav a:hover, .topnav a[aria-current="page"] { color: var(--ink-primary); background: var(--bg-elevated); }

@@ -430,7 +430,11 @@ export function SteadyDesktopSessionTemplate({
               aria-label={translate('Back to template details', '返回模板详情')}
               title={translate('Back to template details', '返回模板详情')}
             >
-              <span className="cx-desktop-brand-mark" aria-hidden="true">S</span>
+              <span className="cx-desktop-brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <path d="M4.5 3.5H27.5V10.5H11.5V13.2H20.5V17.5H27.5V28.5H4.5V21.5H20.5V18.8H11.5V14.5H4.5V3.5Z" fill="currentColor" />
+                </svg>
+              </span>
               <span className="cx-desktop-brand-name">Studio</span>
             </a>
             <span className="cx-desktop-divider" aria-hidden="true" />

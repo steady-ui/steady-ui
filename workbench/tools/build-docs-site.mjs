@@ -268,6 +268,7 @@ function renderLayout({ route, title, description, activeNav, body, sidebar = ''
   <meta name="twitter:title" content="${esc(fullTitle)}" />
   <meta name="twitter:description" content="${esc(description)}" />
   <meta name="twitter:image" content="${esc(ogImg)}" />
+  <link rel="icon" type="image/svg+xml" href="${href('/assets/favicon.svg')}" />
   <link rel="stylesheet" href="${href('/assets/docs.css')}" />
   ${structured}
   <script>(function(){try{var t=localStorage.getItem('steady-docs-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
@@ -277,7 +278,7 @@ function renderLayout({ route, title, description, activeNav, body, sidebar = ''
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="${href('/')}">
-        <span class="brand-mark" aria-hidden="true">S</span>
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M4.5 3.5H27.5V10.5H11.5V13.2H20.5V17.5H27.5V28.5H4.5V21.5H20.5V18.8H11.5V14.5H4.5V3.5Z" fill="currentColor"/></svg></span>
         <span>Steady UI</span>
       </a>
       <nav class="topnav" aria-label="Primary">
