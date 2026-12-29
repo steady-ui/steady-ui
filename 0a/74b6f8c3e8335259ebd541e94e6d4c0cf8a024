@@ -1,0 +1,41 @@
+packages/studio/src/gallery/catalog.ts
+  s_ae286b99e2b880::t_4b7655a6781f8e 923-926
+packages/studio/src/templates.tsx
+  s_ae286b99e2b880::t_18f79efb69f6d2 6-7,33-36
+packages/studio/src/templates/analytics-dashboard-data.ts
+  s_ae286b99e2b880::t_7137547be686d6 1-359
+packages/studio/src/templates/analytics-dashboard.css
+  s_ae286b99e2b880::t_6c8fc54fb54fa1 1-386
+packages/studio/src/templates/analytics-dashboard.tsx
+  s_ae286b99e2b880::t_cfb4ec5d07e7f4 1-451
+workbench/quality/studio-api.json
+  s_ae286b99e2b880::t_21cfdb061c7aaf 2051-2052,2061-2062
+workbench/tools/build-docs-site.mjs
+  s_3ff090bbef796f::t_9a03832f39c7df 140-149,347,418,427-428,434,500,586,862,900
+workbench/tools/generate-og-image.mjs
+  s_3ff090bbef796f::t_8395d32807f0bb 13-14,17,19,34-35,42,44-55,57-61,64-86,88-90,92-112,114-150,156-174,176-180,191
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "0a74b6f8c3e8335259ebd541e94e6d4c0cf8a024",
+  "prompts": {},
+  "sessions": {
+    "s_3ff090bbef796f": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "eacbaed2-ffcf-486c-a742-877efce303e0",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "tangjia0510 <337296754+tangjia0510@users.noreply.github.com>"
+    },
+    "s_ae286b99e2b880": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c0e3-b896-7ab2-a6ad-780f1a2d1e64",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "tangjia0510 <337296754+tangjia0510@users.noreply.github.com>"
+    }
+  }
+}
