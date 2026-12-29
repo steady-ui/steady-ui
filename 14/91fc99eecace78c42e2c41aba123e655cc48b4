@@ -1,0 +1,45 @@
+README.md
+  s_3ff090bbef796f::t_f0390dd285d679 8,20-21
+README.zh-CN.md
+  s_3ff090bbef796f::t_29c6eba006ca8e 14-15
+packages/studio/src/blocks/message-bubble.tsx
+  s_3ff090bbef796f::t_7fa6d742174339 17
+packages/studio/src/gallery/catalog.ts
+  s_3ff090bbef796f::t_785d191230cd80 919-923
+packages/studio/src/templates.tsx
+  s_3ff090bbef796f::t_b7ceb2ce112091 4-5,27-30
+packages/studio/src/templates/desktop-session.css
+  s_3ff090bbef796f::t_9d5f076933d066 1-117,121-122,128-137,139-193,195-205,207-228,230-240,242-260,262-266,268-281,283-299,301,303,306-349,351-354,356-365,368-417,421-429,432-437,439-442,448-450,453-455,457
+packages/studio/src/templates/desktop-session.tsx
+  s_3ff090bbef796f::t_336f12be2493fc 4-8,10-17,22,31-45,48-49,51-75,79-87,93-100,107-111,136,143-163,168-169,172,175-183,190,196-202,208,212-226,231-236,238-245,247,250-251,255-334,336-349,351-1014
+packages/studio/src/templates/desktop-shell.css
+  s_3ff090bbef796f::t_a125061bfc2153 1,3-28,31-34,36-37,41-190,194-265,267-279,282-294,296-307,309,311-312,314-388
+packages/studio/src/templates/studio-workbench-data.ts
+  s_3ff090bbef796f::t_8dcb19c2b65173 1-464
+packages/studio/src/templates/studio-workbench.css
+  s_3ff090bbef796f::t_9275452b3f563f 1-595
+packages/studio/src/templates/studio-workbench.tsx
+  s_3ff090bbef796f::t_6598c8949ad52a 1-728
+workbench/quality/studio-api.json
+  s_3ff090bbef796f::t_51a109a983aca9 2070-2071,2074-2076
+workbench/tools/build-docs-site.mjs
+  s_3ff090bbef796f::t_3df6a9c1b92e6f 130-139,144-146,336,407,415,422,489,575,851,889
+workbench/tools/generate-og-image.mjs
+  s_3ff090bbef796f::t_939cd35bf70943 10,194,200-201
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "1491fc99eecace78c42e2c41aba123e655cc48b4",
+  "prompts": {},
+  "sessions": {
+    "s_3ff090bbef796f": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "eacbaed2-ffcf-486c-a742-877efce303e0",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "tangjia0510 <337296754+tangjia0510@users.noreply.github.com>"
+    }
+  }
+}
