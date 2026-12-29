@@ -7,7 +7,7 @@ const toolsDir = path.dirname(fileURLToPath(import.meta.url))
 const repoRoot = path.resolve(toolsDir, '../..')
 const assetsDir = path.join(repoRoot, 'docs/assets')
 
-const studioDark = (await fs.readFile(path.join(assetsDir, 'studio-desktop-dark.png'))).toString('base64')
+const studioWorkbench = (await fs.readFile(path.join(assetsDir, 'studio-workbench-dark.png'))).toString('base64')
 const studioPortfolio = (await fs.readFile(path.join(assetsDir, 'studio-portfolio-dark.png'))).toString('base64')
 const notesLight = (await fs.readFile(path.join(assetsDir, 'notes-gallery-light.png'))).toString('base64')
 
@@ -191,14 +191,14 @@ const html = `<!doctype html>
       <div class="stats">
         <div class="stat"><strong>230+</strong><span>Components</span></div>
         <div class="stat"><strong>22</strong><span>Charts</span></div>
-        <div class="stat"><strong>11</strong><span>Templates</span></div>
+        <div class="stat"><strong>12</strong><span>Templates</span></div>
         <div class="stat"><strong>/llms.txt</strong><span>Agent-Ready</span></div>
       </div>
     </div>
     <div class="stage">
       <div class="shot shot-main">
-        <span class="tag">Studio · Agent Desktop</span>
-        <img src="data:image/png;base64,${studioDark}" alt="Steady UI Studio Desktop" />
+        <span class="tag">Studio · AI Workbench</span>
+        <img src="data:image/png;base64,${studioWorkbench}" alt="Steady UI Studio Workbench" />
       </div>
       <div class="shot shot-portfolio">
         <span class="tag">Studio · Data & Charts</span>

@@ -1,6 +1,8 @@
 import { SteadyDesktopSessionTemplate } from './templates/desktop-session'
 
 export { SteadyDesktopSessionTemplate } from './templates/desktop-session'
+export { SteadyStudioWorkbenchTemplate } from './templates/studio-workbench'
+export type { SteadyStudioWorkbenchTemplateProps } from './templates/studio-workbench'
 
 export { SteadyStockWorkspaceTemplate } from './templates/stock-workspace'
 export type { SteadyStockWorkspaceProps, SteadyStockHistory } from './templates/stock-workspace'
@@ -22,6 +24,10 @@ export * from './templates/investment-workspaces'
 
 // Short public names share the implementations and types of the original exports.
 export { SteadyDesktopSessionTemplate as DesktopSessionTemplate } from './templates/desktop-session'
+export {
+  SteadyStudioWorkbenchTemplate as StudioWorkbenchTemplate,
+  type SteadyStudioWorkbenchTemplateProps as StudioWorkbenchTemplateProps,
+} from './templates/studio-workbench'
 export {
   SteadyStockWorkspaceTemplate as StockWorkspaceTemplate,
   type SteadyStockWorkspaceProps as StockWorkspaceProps,

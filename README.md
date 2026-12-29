@@ -5,7 +5,7 @@ English · [简体中文](README.zh-CN.md)
 **An opinionated, agent-first React UI system** — engineered so both developers and coding agents (Claude Code, Cursor, Codex, Antigravity) assemble calm, crisp, production-grade interfaces with zero aesthetic drift.
 
 <p align="center">
-  <img src="docs/assets/og-image.png" alt="Steady UI — Studio Agent Desktop, Data Charts, and Notes Swiss Crisp Showcase" width="100%" />
+  <img src="docs/assets/og-image.png" alt="Steady UI — Studio AI Workbench, Data Charts, and Notes Swiss Crisp Showcase" width="100%" />
 </p>
 
 Most component libraries maximize styling freedom and leave gray scales, spacing, radii, and states up to every caller. When AI generates pages on top of unconstrained primitives, visual consistency breaks down fast. **Steady UI locks aesthetic craft inside semantic components, strict tokens, machine-readable metadata, and static checks**—so every screen lands cleanly on the first pass.
@@ -17,8 +17,8 @@ Most component libraries maximize styling freedom and leave gray scales, spacing
 <table>
   <tr>
     <td width="50%">
-      <img src="docs/assets/studio-desktop-dark.png" alt="Steady UI Studio — Agent Desktop Workbench (Dark)" />
-      <p align="center"><sub><strong>@steady-ui/studio</strong> · Agent Desktop & Approval Workbench</sub></p>
+      <img src="docs/assets/studio-workbench-dark.png" alt="Steady UI Studio — AI Delivery Workbench (Dark)" />
+      <p align="center"><sub><strong>@steady-ui/studio</strong> · AI Delivery Workbench &amp; Tool Timeline</sub></p>
     </td>
     <td width="50%">
       <img src="docs/assets/studio-portfolio-dark.png" alt="Steady UI Studio — Portfolio & Data Visualization (Dark)" />

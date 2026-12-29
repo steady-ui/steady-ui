@@ -11,8 +11,8 @@
 <table>
   <tr>
     <td width="50%">
-      <img src="docs/assets/studio-desktop-dark.png" alt="Steady UI Studio — AI 桌面与审批工作台" />
-      <p align="center"><sub><strong>@steady-ui/studio</strong> · AI 桌面与审批工作台</sub></p>
+      <img src="docs/assets/studio-workbench-dark.png" alt="Steady UI Studio — AI 智能体交付工作台" />
+      <p align="center"><sub><strong>@steady-ui/studio</strong> · AI 智能体交付工作台与工具时间线</sub></p>
     </td>
     <td width="50%">
       <img src="docs/assets/studio-portfolio-dark.png" alt="Steady UI Studio — 收益日历、图表与账本" />

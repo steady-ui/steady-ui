@@ -14,7 +14,7 @@ export function SteadyMessageBubble({ message, as: Root = 'div', alignment = 'en
   const bubbleClass = ['cx-user-bubble', alignment === 'start' && 'cx-user-bubble-start', compact && 'cx-user-bubble-compact',
     fromOtherUser && 'cx-user-bubble-other', temporary && 'cx-user-bubble-temporary', accentColor != null && 'cx-user-bubble-accent'].filter(Boolean).join(' ')
   return <Root className="cx-message" data-role={message.role}>
-    <span className="cx-visually-hidden">{message.role === 'user' ? translate('User', '用户') : 'Codex'}</span>
+    <span className="cx-visually-hidden">{message.role === 'user' ? translate('User', '用户') : translate('Assistant', '助手')}</span>
     <div className={user ? bubbleClass : undefined} data-user-message-bubble={user || undefined}
       data-compact={user && compact || undefined} data-empty={user && !message.text || undefined}
       style={user ? { '--user-message-accent-color': accentColor } as CSSProperties : undefined}>

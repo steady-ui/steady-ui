@@ -2067,9 +2067,13 @@
       "SteadyStockHistory",
       "SteadyStockWorkspaceProps",
       "SteadyStockWorkspaceTemplate",
+      "SteadyStudioWorkbenchTemplate",
+      "SteadyStudioWorkbenchTemplateProps",
       "StockHistory",
       "StockWorkspaceProps",
-      "StockWorkspaceTemplate"
+      "StockWorkspaceTemplate",
+      "StudioWorkbenchTemplate",
+      "StudioWorkbenchTemplateProps"
     ]
   },
   "props": {
