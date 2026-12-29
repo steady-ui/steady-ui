@@ -138,6 +138,16 @@ const TEMPLATES = [
     lightShot: 'studio-workbench-light.png',
   },
   {
+    id: 'analytics-dashboard',
+    pkg: '@steady-ui/studio/templates',
+    exportName: 'AnalyticsDashboardTemplate',
+    title: 'Business Analytics Console',
+    zh: '业务数据分析后台',
+    description: 'High-density BI console combining KPI sparklines, composite bar+line throughput charts, interactive channel donut breakdown, and sortable service telemetry table.',
+    darkShot: 'studio-analytics-dark.png',
+    lightShot: 'studio-analytics-light.png',
+  },
+  {
     id: 'desktop-session',
     pkg: '@steady-ui/studio/templates',
     exportName: 'DesktopSessionTemplate',
@@ -334,7 +344,7 @@ function renderStudioSidebar(activeSlug = '') {
     <ul class="sidebar-links">
       <li><a href="${href('/studio/')}"${activeSlug === '__overview' ? ' aria-current="page"' : ''}><span>Overview & Entrypoints</span></a></li>
       <li><a href="${href('/studio/recipes/')}"${activeSlug === '__recipes' ? ' aria-current="page"' : ''}><span>Workflow Recipes</span><span class="sidebar-sub">${studioMeta.recipes.length}</span></a></li>
-      <li><a href="${href('/templates/')}"><span>Templates</span><span class="sidebar-sub">9</span></a></li>
+      <li><a href="${href('/templates/')}"><span>Templates</span><span class="sidebar-sub">10</span></a></li>
     </ul>
   </div>`
   const sections = STUDIO_CATEGORY_ORDER.map((cat) => {
@@ -405,7 +415,7 @@ const landingBody = `
     <div class="metrics">
       <div class="metric"><strong>${studioComponents.length + notesCatalog.length}</strong><span>Components</span></div>
       <div class="metric"><strong>22</strong><span>Built-in Charts</span></div>
-      <div class="metric"><strong>12</strong><span>Full Templates</span></div>
+      <div class="metric"><strong>13</strong><span>Full Templates</span></div>
       <div class="metric"><strong>/llms.txt</strong><span>AEO Native</span></div>
     </div>
   </div>
@@ -414,16 +424,16 @@ const landingBody = `
       <strong style="font-size:12.5px;color:var(--ink-secondary)">Live Rendered Templates</strong>
       <div class="showcase-tabs" role="tablist" aria-label="Preview template">
         <button type="button" class="showcase-tab" role="tab" data-tab="studio-workbench" aria-selected="true">Studio Workbench</button>
-        <button type="button" class="showcase-tab" role="tab" data-tab="portfolio" aria-selected="false">Data & Charts</button>
+        <button type="button" class="showcase-tab" role="tab" data-tab="analytics" aria-selected="false">Analytics BI</button>
+        <button type="button" class="showcase-tab" role="tab" data-tab="portfolio" aria-selected="false">Portfolio</button>
         <button type="button" class="showcase-tab" role="tab" data-tab="notes-gallery" aria-selected="false">Notes Gallery</button>
-        <button type="button" class="showcase-tab" role="tab" data-tab="notes-reader" aria-selected="false">Notes Reader</button>
       </div>
     </div>
     <div class="showcase-frame">
       <img data-panel="studio-workbench" src="${href('/assets/studio-workbench-dark.png')}" alt="Steady UI Studio AI Delivery Workbench in dark mode" width="1440" height="900" />
+      <img data-panel="analytics" src="${href('/assets/studio-analytics-dark.png')}" alt="Steady UI Studio Business Analytics Console in dark mode" width="1440" height="900" hidden />
       <img data-panel="portfolio" src="${href('/assets/studio-portfolio-dark.png')}" alt="Steady UI Studio Portfolio and Data Charts in dark mode" width="1440" height="900" hidden />
       <img data-panel="notes-gallery" src="${href('/assets/notes-gallery-light.png')}" alt="Steady UI Notes Swiss Crisp Collection Gallery" width="1440" height="900" hidden />
-      <img data-panel="notes-reader" src="${href('/assets/notes-reader-light.png')}" alt="Steady UI Notes Markdown Reader and AI Companion" width="1440" height="900" hidden />
     </div>
   </div>
 </section>
@@ -487,7 +497,7 @@ const landingBody = `
       <h2>Production Templates Showcase</h2>
       <p>Every template is composed strictly from public package exports and verified across desktop (1440px) and mobile (390px) in both light and dark modes.</p>
     </div>
-    <a class="btn" href="${href('/templates/')}">View All 12 Templates →</a>
+    <a class="btn" href="${href('/templates/')}">View All 13 Templates →</a>
   </div>
   <div class="grid-3">
     ${TEMPLATES.slice(0, 6).map((tpl) => `<a class="card card-link shot-card" href="${href('/templates/')}#${esc(tpl.id)}">
@@ -573,7 +583,7 @@ searchIndex.push(
   { title: 'Studio Overview', subtitle: `${studioComponents.length} desktop, chart, form, and AI workbench components`, kind: 'Package', url: '/studio/', keywords: '@steady-ui/studio entrypoints' },
   { title: 'Notes Overview', subtitle: `${notesCatalog.length} Swiss Crisp gallery, Markdown reader, and writing components`, kind: 'Package', url: '/notes/', keywords: '@steady-ui/notes swiss crisp markdown' },
   { title: 'Workflow Recipes', subtitle: `${studioMeta.recipes.length} opinionated page & component combinations`, kind: 'Recipes', url: '/studio/recipes/', keywords: 'patterns architecture' },
-  { title: 'Templates Gallery', subtitle: '12 full-page verified workbench, data, and notes templates', kind: 'Templates', url: '/templates/', keywords: 'workbench desktop session portfolio gallery reader writing' },
+  { title: 'Templates Gallery', subtitle: '13 full-page verified workbench, analytics, data, and notes templates', kind: 'Templates', url: '/templates/', keywords: 'workbench analytics dashboard desktop session portfolio gallery reader writing' },
   { title: 'AI Agents & Vibe Coding Guide', subtitle: 'Claude Code, Cursor, Codex, Antigravity, /llms.txt, and static guard', kind: 'AI Guide', url: '/ai-agents/', keywords: 'claude cursor codex llms.txt skill ai-guide' },
 )
 
@@ -849,7 +859,7 @@ ${codeBlock(snippet, `${item.english}.tsx`)}
 const templatesBody = `
 <div class="breadcrumbs"><a href="${href('/')}">Home</a><span>/</span><span>Templates</span></div>
 <h1 class="page-title">Full-Page Templates</h1>
-<p class="page-subtitle">12 production-grade page templates spanning AI delivery workbenches, code review, financial analytics, and Swiss Crisp reading/writing spaces. Import directly from <code>@steady-ui/studio/templates</code> or <code>@steady-ui/notes/templates</code>.</p>
+<p class="page-subtitle">13 production-grade page templates spanning AI delivery workbenches, business analytics, code review, financial dashboards, and Swiss Crisp reading/writing spaces. Import directly from <code>@steady-ui/studio/templates</code> or <code>@steady-ui/notes/templates</code>.</p>
 <div style="display:flex;flex-direction:column;gap:28px;margin-top:24px">
   ${TEMPLATES.map((tpl) => {
     const hasBoth = tpl.darkShot && tpl.lightShot
@@ -887,7 +897,7 @@ const templatesBody = `
 await writePage('/templates/', renderLayout({
   route: '/templates/',
   title: 'Templates Showcase',
-  description: 'Visual gallery of all 12 verified React templates in @steady-ui/studio and @steady-ui/notes — AI Delivery Workbench, Portfolio Analytics, Diff Review, Swiss Crisp Gallery, Markdown Reader, and Writing Space.',
+  description: 'Visual gallery of all 13 verified React templates in @steady-ui/studio and @steady-ui/notes — AI Delivery Workbench, Business Analytics Console, Portfolio Analytics, Diff Review, Swiss Crisp Gallery, Markdown Reader, and Writing Space.',
   activeNav: 'templates',
   body: templatesBody,
   priority: '0.9',

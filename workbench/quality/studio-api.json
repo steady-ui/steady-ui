@@ -2048,6 +2048,8 @@
       "steadyIcons"
     ],
     "./templates": [
+      "AnalyticsDashboardTemplate",
+      "AnalyticsDashboardTemplateProps",
       "DesktopSessionTemplate",
       "MarketBoardTemplate",
       "PortfolioTemplate",
@@ -2056,6 +2058,8 @@
       "ReviewTemplate",
       "SessionTemplate",
       "SettingsTemplate",
+      "SteadyAnalyticsDashboardTemplate",
+      "SteadyAnalyticsDashboardTemplateProps",
       "SteadyDesktopSessionTemplate",
       "SteadyMarketBoardTemplate",
       "SteadyPortfolioTemplate",

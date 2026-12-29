@@ -3,6 +3,8 @@ import { SteadyDesktopSessionTemplate } from './templates/desktop-session'
 export { SteadyDesktopSessionTemplate } from './templates/desktop-session'
 export { SteadyStudioWorkbenchTemplate } from './templates/studio-workbench'
 export type { SteadyStudioWorkbenchTemplateProps } from './templates/studio-workbench'
+export { SteadyAnalyticsDashboardTemplate } from './templates/analytics-dashboard'
+export type { SteadyAnalyticsDashboardTemplateProps } from './templates/analytics-dashboard'
 
 export { SteadyStockWorkspaceTemplate } from './templates/stock-workspace'
 export type { SteadyStockWorkspaceProps, SteadyStockHistory } from './templates/stock-workspace'
@@ -28,6 +30,10 @@ export {
   SteadyStudioWorkbenchTemplate as StudioWorkbenchTemplate,
   type SteadyStudioWorkbenchTemplateProps as StudioWorkbenchTemplateProps,
 } from './templates/studio-workbench'
+export {
+  SteadyAnalyticsDashboardTemplate as AnalyticsDashboardTemplate,
+  type SteadyAnalyticsDashboardTemplateProps as AnalyticsDashboardTemplateProps,
+} from './templates/analytics-dashboard'
 export {
   SteadyStockWorkspaceTemplate as StockWorkspaceTemplate,
   type SteadyStockWorkspaceProps as StockWorkspaceProps,
