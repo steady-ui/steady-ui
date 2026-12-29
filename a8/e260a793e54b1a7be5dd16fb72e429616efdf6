@@ -1,0 +1,55 @@
+README.md
+  s_ea2648ce9240eb::t_b819ec16901896 1-8
+README.zh-CN.md
+  s_ea2648ce9240eb::t_08ae2997e666ea 1-8
+docs/assets/favicon.svg
+  s_ea2648ce9240eb::t_a74957193dfc02 1-14
+docs/assets/logo-dark.svg
+  s_ea2648ce9240eb::t_eef6dec93453b6 1-3
+docs/assets/logo-light.svg
+  s_ea2648ce9240eb::t_2a7d6338547cd1 1-3
+docs/assets/logo-wordmark-dark.svg
+  s_ea2648ce9240eb::t_014ce4c74a89e3 1-6
+docs/assets/logo-wordmark-light.svg
+  s_ea2648ce9240eb::t_d989c1ab9d0d82 1-6
+docs/assets/logo.svg
+  s_ea2648ce9240eb::t_69c2f6aefc6308 1-3
+packages/studio/src/templates/desktop-session.tsx
+  s_3ff090bbef796f::t_98d7f9136b1782 433-437
+packages/studio/src/templates/desktop-shell.css
+  s_3ff090bbef796f::t_1004896f54467e 79-81,84-88
+packages/studio/src/templates/studio-workbench.css
+  s_3ff090bbef796f::t_9efa3fe16d789b 57-69
+packages/studio/src/templates/studio-workbench.tsx
+  s_3ff090bbef796f::t_4c180316f3294c 281-285,340-344
+workbench/tools/build-docs-site.mjs
+  s_3ff090bbef796f::t_4f7db28bc7d44b 271,281
+workbench/tools/docs-site-assets.mjs
+  s_3ff090bbef796f::t_0c88d2fd3a703e 55-56
+workbench/tools/generate-og-image.mjs
+  s_3ff090bbef796f::t_9ef72ca897ea52 10-20,32-34,38-39,43-46,48,52-53,55,61,68,72,74,80-98,101-102,104,108,110,115,119-123,126-130,132-144,146-147,151-153,155-160,162-164,167-168,170,173-179,181,183-184,186-189,191,193-195,197-200,205-206,209-210,212-213,215-219,222-226,237
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "a8e260a793e54b1a7be5dd16fb72e429616efdf6",
+  "prompts": {},
+  "sessions": {
+    "s_3ff090bbef796f": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "eacbaed2-ffcf-486c-a742-877efce303e0",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "tangjia0510 <337296754+tangjia0510@users.noreply.github.com>"
+    },
+    "s_ea2648ce9240eb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b6de-8e76-7591-8acf-1c696f3ade39",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "tangjia0510 <337296754+tangjia0510@users.noreply.github.com>"
+    }
+  }
+}
